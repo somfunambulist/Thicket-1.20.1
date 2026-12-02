@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "thicket:block/compat/windswept/holly_skirting_end",
-    "side": "thicket:block/compat/windswept/holly_skirting"
-  }
-}
