@@ -11,6 +11,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.somfunambulist.thicket.Thicket;
 import net.somfunambulist.thicket.block.custom.ModFlammableRotatedPillarBlock;
+import net.somfunambulist.thicket.block.custom.ModPlanksBlock;
 import net.somfunambulist.thicket.item.ModItems;
 
 import java.util.function.Supplier;
@@ -23,8 +24,12 @@ public class UpgradeAquaticBlocks {
     //ADD BLOCKS HERE===================================================================================================
     public static final RegistryObject<Block> RIVER_CARVING = registerBlock("river_carving",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD)));
+    public static final RegistryObject<Block> RIVER_SKIRTING = registerBlock("river_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
     public static final RegistryObject<Block> DRIFTWOOD_CARVING = registerBlock("driftwood_carving",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD)));
+    public static final RegistryObject<Block> DRIFTWOOD_SKIRTING = registerBlock("driftwood_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
 
     //==================================================================================================================
     private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block) {

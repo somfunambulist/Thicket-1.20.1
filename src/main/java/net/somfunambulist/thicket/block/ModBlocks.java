@@ -33,24 +33,44 @@ public class ModBlocks {
 
     public static final RegistryObject<Block> OAK_CARVING = registerBlock("oak_carving",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD)));
+    public static final RegistryObject<Block> OAK_SKIRTING = registerBlock("oak_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
     public static final RegistryObject<Block> BIRCH_CARVING = registerBlock("birch_carving",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_BIRCH_WOOD)));
+    public static final RegistryObject<Block> BIRCH_SKIRTING = registerBlock("birch_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.BIRCH_PLANKS)));
     public static final RegistryObject<Block> SPRUCE_CARVING = registerBlock("spruce_carving",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_SPRUCE_WOOD)));
+    public static final RegistryObject<Block> SPRUCE_SKIRTING = registerBlock("spruce_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.SPRUCE_PLANKS)));
     public static final RegistryObject<Block> JUNGLE_CARVING = registerBlock("jungle_carving",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_JUNGLE_WOOD)));
+    public static final RegistryObject<Block> JUNGLE_SKIRTING = registerBlock("jungle_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.JUNGLE_PLANKS)));
     public static final RegistryObject<Block> ACACIA_CARVING = registerBlock("acacia_carving",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_ACACIA_WOOD)));
+    public static final RegistryObject<Block> ACACIA_SKIRTING = registerBlock("acacia_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.ACACIA_PLANKS)));
     public static final RegistryObject<Block> DARK_OAK_CARVING = registerBlock("dark_oak_carving",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_DARK_OAK_WOOD)));
+    public static final RegistryObject<Block> DARK_OAK_SKIRTING = registerBlock("dark_oak_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.DARK_OAK_PLANKS)));
     public static final RegistryObject<Block> MANGROVE_CARVING = registerBlock("mangrove_carving",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_MANGROVE_WOOD)));
+    public static final RegistryObject<Block> MANGROVE_SKIRTING = registerBlock("mangrove_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.MANGROVE_PLANKS)));
     public static final RegistryObject<Block> CHERRY_CARVING = registerBlock("cherry_carving",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_CHERRY_WOOD)));
+    public static final RegistryObject<Block> CHERRY_SKIRTING = registerBlock("cherry_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.CHERRY_PLANKS)));
     public static final RegistryObject<Block> CRIMSON_CARVING = registerBlock("crimson_carving",
             () -> new ModRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_CRIMSON_HYPHAE)));
+    public static final RegistryObject<Block> CRIMSON_SKIRTING = registerBlock("crimson_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_PLANKS)));
     public static final RegistryObject<Block> WARPED_CARVING = registerBlock("warped_carving",
             () -> new ModRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_WARPED_HYPHAE)));
+    public static final RegistryObject<Block> WARPED_SKIRTING = registerBlock("warped_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.WARPED_PLANKS)));
     //hazel=============================================================================================================
     public static final RegistryObject<Block> HAZEL_SAPLING = registerBlock("hazel_sapling",
             () -> new SaplingBlock(new HazelTreeGrower(),BlockBehaviour.Properties.copy(Blocks.OAK_SAPLING)));
@@ -70,6 +90,8 @@ public class ModBlocks {
             () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
     public static final RegistryObject<Block> HAZEL_CARVING = registerBlock("hazel_carving",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD)));
+    public static final RegistryObject<Block> HAZEL_SKIRTING = registerBlock("hazel_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
     public static final RegistryObject<Block> HAZEL_STAIRS = registerBlock("hazel_stairs",
             () -> new StairBlock(() -> ModBlocks.HAZEL_PLANKS.get().defaultBlockState(),
                     BlockBehaviour.Properties.copy(Blocks.OAK_STAIRS)));
@@ -127,6 +149,8 @@ public class ModBlocks {
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD)));
     public static final RegistryObject<Block> GREEN_MYRRH_CARVING = registerBlock("green_myrrh_carving",
             () -> new ResinousBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD)));
+    public static final RegistryObject<Block> MYRRH_SKIRTING = registerBlock("myrrh_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
     public static final RegistryObject<Block> MYRRH_STAIRS = registerBlock("myrrh_stairs",
             () -> new StairBlock(() -> ModBlocks.MYRRH_PLANKS.get().defaultBlockState(),
                     BlockBehaviour.Properties.copy(Blocks.OAK_STAIRS)));
@@ -186,6 +210,8 @@ public class ModBlocks {
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD)));
     public static final RegistryObject<Block> RED_BOSWELLIA_CARVING = registerBlock("red_boswellia_carving",
             () -> new ResinousBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD)));
+    public static final RegistryObject<Block> BOSWELLIA_SKIRTING = registerBlock("boswellia_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
     public static final RegistryObject<Block> BOSWELLIA_STAIRS = registerBlock("boswellia_stairs",
             () -> new StairBlock(() -> ModBlocks.BOSWELLIA_PLANKS.get().defaultBlockState(),
                     BlockBehaviour.Properties.copy(Blocks.OAK_STAIRS)));
@@ -235,6 +261,8 @@ public class ModBlocks {
             () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
     public static final RegistryObject<Block> SASSAFRAS_CARVING = registerBlock("sassafras_carving",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD)));
+    public static final RegistryObject<Block> SASSAFRAS_SKIRTING = registerBlock("sassafras_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
     public static final RegistryObject<Block> SASSAFRAS_STAIRS = registerBlock("sassafras_stairs",
             () -> new StairBlock(() -> ModBlocks.SASSAFRAS_PLANKS.get().defaultBlockState(),
                     BlockBehaviour.Properties.copy(Blocks.OAK_STAIRS)));

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "thicket:block/oak_skirting_end",
+    "side": "thicket:block/oak_skirting"
+  }
+}

@@ -11,6 +11,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.somfunambulist.thicket.Thicket;
 import net.somfunambulist.thicket.block.custom.ModFlammableRotatedPillarBlock;
+import net.somfunambulist.thicket.block.custom.ModPlanksBlock;
 import net.somfunambulist.thicket.item.ModItems;
 
 import java.util.function.Supplier;
@@ -23,10 +24,16 @@ public class WindsweptBlocks {
     //ADD BLOCKS HERE===================================================================================================
     public static final RegistryObject<Block> CHESTNUT_CARVING = registerBlock("chestnut_carving",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD)));
+    public static final RegistryObject<Block> CHESTNUT_SKIRTING = registerBlock("chestnut_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
     public static final RegistryObject<Block> HOLLY_CARVING = registerBlock("holly_carving",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD)));
+    public static final RegistryObject<Block> HOLLY_SKIRTING = registerBlock("holly_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
     public static final RegistryObject<Block> PINE_CARVING = registerBlock("pine_carving",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD)));
+    public static final RegistryObject<Block> PINE_SKIRTING = registerBlock("pine_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
 
     //==================================================================================================================
     private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block) {

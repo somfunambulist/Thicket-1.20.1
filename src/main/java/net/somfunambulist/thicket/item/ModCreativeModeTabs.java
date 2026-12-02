@@ -31,15 +31,25 @@ public class ModCreativeModeTabs {
 
                         //vanilla carving blocks
                         output.accept(ModBlocks.OAK_CARVING.get());
+                        output.accept(ModBlocks.OAK_SKIRTING.get());
                         output.accept(ModBlocks.BIRCH_CARVING.get());
+                        output.accept(ModBlocks.BIRCH_SKIRTING.get());
                         output.accept(ModBlocks.SPRUCE_CARVING.get());
+                        output.accept(ModBlocks.SPRUCE_SKIRTING.get());
                         output.accept(ModBlocks.JUNGLE_CARVING.get());
+                        output.accept(ModBlocks.JUNGLE_SKIRTING.get());
                         output.accept(ModBlocks.ACACIA_CARVING.get());
+                        output.accept(ModBlocks.ACACIA_SKIRTING.get());
                         output.accept(ModBlocks.DARK_OAK_CARVING.get());
+                        output.accept(ModBlocks.DARK_OAK_SKIRTING.get());
                         output.accept(ModBlocks.MANGROVE_CARVING.get());
+                        output.accept(ModBlocks.MANGROVE_SKIRTING.get());
                         output.accept(ModBlocks.CHERRY_CARVING.get());
+                        output.accept(ModBlocks.CHERRY_SKIRTING.get());
                         output.accept(ModBlocks.CRIMSON_CARVING.get());
+                        output.accept(ModBlocks.CRIMSON_SKIRTING.get());
                         output.accept(ModBlocks.WARPED_CARVING.get());
+                        output.accept(ModBlocks.WARPED_SKIRTING.get());
                         //hazel=========================================================================================
                         output.accept(ModBlocks.HAZEL_SAPLING.get());
                         output.accept(ModBlocks.HAZEL_LEAVES.get());
@@ -49,6 +59,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.STRIPPED_HAZEL_WOOD.get());
                         output.accept(ModBlocks.HAZEL_PLANKS.get());
                         output.accept(ModBlocks.HAZEL_CARVING.get());
+                        output.accept(ModBlocks.HAZEL_SKIRTING.get());
                         output.accept(ModBlocks.HAZEL_SLAB.get());
                         output.accept(ModBlocks.HAZEL_STAIRS.get());
                         output.accept(ModBlocks.HAZEL_BUTTON.get());
@@ -75,6 +86,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.STRIPPED_MYRRH_WOOD.get());
                         output.accept(ModBlocks.MYRRH_PLANKS.get());
                         output.accept(ModBlocks.MYRRH_CARVING.get());
+                        output.accept(ModBlocks.MYRRH_SKIRTING.get());
                         output.accept(ModBlocks.MYRRH_SLAB.get());
                         output.accept(ModBlocks.MYRRH_STAIRS.get());
                         output.accept(ModBlocks.MYRRH_BUTTON.get());
@@ -98,6 +110,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.STRIPPED_BOSWELLIA_WOOD.get());
                         output.accept(ModBlocks.BOSWELLIA_PLANKS.get());
                         output.accept(ModBlocks.BOSWELLIA_CARVING.get());
+                        output.accept(ModBlocks.BOSWELLIA_SKIRTING.get());
                         output.accept(ModBlocks.BOSWELLIA_SLAB.get());
                         output.accept(ModBlocks.BOSWELLIA_STAIRS.get());
                         output.accept(ModBlocks.BOSWELLIA_BUTTON.get());
@@ -140,6 +153,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.STRIPPED_SASSAFRAS_WOOD.get());
                         output.accept(ModBlocks.SASSAFRAS_PLANKS.get());
                         output.accept(ModBlocks.SASSAFRAS_CARVING.get());
+                        output.accept(ModBlocks.SASSAFRAS_SKIRTING.get());
                         output.accept(ModBlocks.SASSAFRAS_SLAB.get());
                         output.accept(ModBlocks.SASSAFRAS_STAIRS.get());
                         output.accept(ModBlocks.SASSAFRAS_BUTTON.get());
@@ -164,18 +178,27 @@ public class ModCreativeModeTabs {
                         }
                         if (ModList.get().isLoaded(WINDSWEPT_ID)) {
                             output.accept(WindsweptBlocks.CHESTNUT_CARVING.get());
+                            output.accept(WindsweptBlocks.CHESTNUT_SKIRTING.get());
                             output.accept(WindsweptBlocks.HOLLY_CARVING.get());
+                            output.accept(WindsweptBlocks.HOLLY_SKIRTING.get());
                             output.accept(WindsweptBlocks.PINE_CARVING.get());
+                            output.accept(WindsweptBlocks.PINE_SKIRTING.get());
                         }
                         if (ModList.get().isLoaded(UPGRADE_AQUATIC_ID)) {
                             output.accept(UpgradeAquaticBlocks.RIVER_CARVING.get());
+                            output.accept(UpgradeAquaticBlocks.RIVER_SKIRTING.get());
                             output.accept(UpgradeAquaticBlocks.DRIFTWOOD_CARVING.get());
+                            output.accept(UpgradeAquaticBlocks.DRIFTWOOD_SKIRTING.get());
                         }
                         if (ModList.get().isLoaded(ABYSSAL_DECOR_ID)) {
                             output.accept(AbyssalDecorBlocks.ANCIENT_BIRCH_CARVING.get());
+                            output.accept(AbyssalDecorBlocks.ANCIENT_BIRCH_SKIRTING.get());
                             output.accept(AbyssalDecorBlocks.CINNAMON_CARVING.get());
+                            output.accept(AbyssalDecorBlocks.CINNAMON_SKIRTING.get());
                             output.accept(AbyssalDecorBlocks.WHITEWOOD_CARVING.get());
+                            output.accept(AbyssalDecorBlocks.WHITEWOOD_SKIRTING.get());
                             output.accept(AbyssalDecorBlocks.BLACKWOOD_CARVING.get());
+                            output.accept(AbyssalDecorBlocks.BLACKWOOD_SKIRTING.get());
                         }
 
                     })).build());

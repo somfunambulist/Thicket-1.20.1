@@ -11,6 +11,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.somfunambulist.thicket.Thicket;
 import net.somfunambulist.thicket.block.custom.ModFlammableRotatedPillarBlock;
+import net.somfunambulist.thicket.block.custom.ModPlanksBlock;
 import net.somfunambulist.thicket.item.ModItems;
 
 import java.util.function.Supplier;
@@ -23,12 +24,20 @@ public class AbyssalDecorBlocks {
     //ADD BLOCKS HERE===================================================================================================
     public static final RegistryObject<Block> CINNAMON_CARVING = registerBlock("cinnamon_carving",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD)));
+    public static final RegistryObject<Block> CINNAMON_SKIRTING = registerBlock("cinnamon_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
     public static final RegistryObject<Block> ANCIENT_BIRCH_CARVING = registerBlock("ancient_birch_carving",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD)));
+    public static final RegistryObject<Block> ANCIENT_BIRCH_SKIRTING = registerBlock("ancient_birch_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
     public static final RegistryObject<Block> BLACKWOOD_CARVING = registerBlock("blackwood_carving",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD)));
+    public static final RegistryObject<Block> BLACKWOOD_SKIRTING = registerBlock("blackwood_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
     public static final RegistryObject<Block> WHITEWOOD_CARVING = registerBlock("whitewood_carving",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD)));
+    public static final RegistryObject<Block> WHITEWOOD_SKIRTING = registerBlock("whitewood_skirting",
+            () -> new ModPlanksBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
 
     //==================================================================================================================
     private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block) {

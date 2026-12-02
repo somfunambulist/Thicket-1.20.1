@@ -12,6 +12,17 @@
     "thicket:crimson_carving",
     "thicket:warped_carving",
 
+    "thicket:oak_skirting",
+    "thicket:birch_skirting",
+    "thicket:spruce_skirting",
+    "thicket:jungle_skirting",
+    "thicket:acacia_skirting",
+    "thicket:dark_oak_skirting",
+    "thicket:mangrove_skirting",
+    "thicket:cherry_skirting",
+    "thicket:crimson_skirting",
+    "thicket:warped_skirting",
+
     "thicket:hazel_log",
     "thicket:hazel_wood",
     "thicket:stripped_hazel_log",
@@ -26,6 +37,7 @@
     "thicket:hazel_door",
     "thicket:hazel_trapdoor",
     "thicket:hazel_carving",
+    "thicket:hazel_skirting",
     "thicket:hazelnut_bundle",
 
     "thicket:myrrh_log",
@@ -47,6 +59,7 @@
     "thicket:myrrh_trapdoor",
     "thicket:myrrh_carving",
     "thicket:green_myrrh_carving",
+    "thicket:myrrh_skirting",
     "thicket:myrrh_bundle",
 
     "thicket:boswellia_log",
@@ -68,6 +81,7 @@
     "thicket:boswellia_trapdoor",
     "thicket:boswellia_carving",
     "thicket:red_boswellia_carving",
+    "thicket:boswellia_skirting",
     "thicket:frankincense_bundle",
 
     "thicket:sassafras_log",
@@ -84,6 +98,7 @@
     "thicket:sassafras_door",
     "thicket:sassafras_trapdoor",
     "thicket:sassafras_carving",
+    "thicket:sassafras_skirting",
 
     "thicket:firemilk_mushroom_block",
     "thicket:dark_firemilk_mushroom_block",
@@ -104,7 +119,15 @@
       "required": false
     },
     {
+      "id": "thicket:chestnut_skirting",
+      "required": false
+    },
+    {
       "id": "thicket:holly_carving",
+      "required": false
+    },
+    {
+      "id": "thicket:holly_skirting",
       "required": false
     },
     {
@@ -112,7 +135,15 @@
       "required": false
     },
     {
+      "id": "thicket:pine_skirting",
+      "required": false
+    },
+    {
       "id": "thicket:river_carving",
+      "required": false
+    },
+    {
+      "id": "thicket:river_skirting",
       "required": false
     },
     {
@@ -120,7 +151,15 @@
       "required": false
     },
     {
+      "id": "thicket:driftwood_skirting",
+      "required": false
+    },
+    {
       "id": "thicket:ancient_birch_carving",
+      "required": false
+    },
+    {
+      "id": "thicket:ancient_birch_skirting",
       "required": false
     },
     {
@@ -128,11 +167,23 @@
       "required": false
     },
     {
+      "id": "thicket:blackwood_skirting",
+      "required": false
+    },
+    {
       "id": "thicket:cinnamon_carving",
       "required": false
     },
     {
+      "id": "thicket:cinnamon_skirting",
+      "required": false
+    },
+    {
       "id": "thicket:whitewood_carving",
+      "required": false
+    },
+    {
+      "id": "thicket:whitewood_skirting",
       "required": false
     }
   ]
