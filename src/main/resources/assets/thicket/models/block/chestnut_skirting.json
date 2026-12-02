@@ -2,6 +2,6 @@
   "parent": "minecraft:block/cube_column",
   "textures": {
     "end": "thicket:block/chestnut_skirting_end",
-    "side": "thicket:block/chestnut_skirting"
+    "side": "thicket:block/compat/windswept/chestnut_skirting"
   }
 }

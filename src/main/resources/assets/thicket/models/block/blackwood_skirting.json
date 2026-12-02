@@ -2,6 +2,6 @@
   "parent": "minecraft:block/cube_column",
   "textures": {
     "end": "thicket:block/blackwood_skirting_end",
-    "side": "thicket:block/blackwood_skirting"
+    "side": "thicket:block/compat/abyssal_decor/blackwood_skirting"
   }
 }

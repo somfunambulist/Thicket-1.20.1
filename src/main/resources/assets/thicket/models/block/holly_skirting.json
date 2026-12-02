@@ -2,6 +2,6 @@
   "parent": "minecraft:block/cube_column",
   "textures": {
     "end": "thicket:block/holly_skirting_end",
-    "side": "thicket:block/holly_skirting"
+    "side": "thicket:block/compat/windswept/holly_skirting"
   }
 }
