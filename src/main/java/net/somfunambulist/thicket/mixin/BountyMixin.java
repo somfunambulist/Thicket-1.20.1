@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import javax.annotation.Nullable;
 
-import static net.somfunambulist.thicket.event.BountyEvents.hasBlacklistedEnchantment;
+import static net.somfunambulist.thicket.util.EnchantmentUtils.hasBlacklistedEnchantment;
 
 
 @Mixin(LootParams.Builder.class)

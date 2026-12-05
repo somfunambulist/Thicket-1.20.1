@@ -22,6 +22,7 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.somfunambulist.thicket.Thicket;
 import net.minecraftforge.fml.common.Mod;
+import net.somfunambulist.thicket.effect.ModEffects;
 import net.somfunambulist.thicket.item.ModItems;
 import net.somfunambulist.thicket.item.custom.AnointingOilItem;
 
@@ -29,6 +30,8 @@ import javax.annotation.Nullable;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
+import static net.somfunambulist.thicket.util.EnchantmentUtils.hasBlacklistedEnchantment;
 
 @Mod.EventBusSubscriber(modid = Thicket.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ModEvents {
@@ -69,5 +72,21 @@ public class ModEvents {
             event.setCanceled(true);
             event.setCancellationResult(res);
         }
+    }
+
+
+    @SubscribeEvent
+    public static void bountyPotionEffectModification(LootingLevelEvent event) {
+        if (event.getDamageSource() == null) return;
+
+        var attacker = event.getDamageSource().getDirectEntity();
+        if (!(attacker instanceof LivingEntity living)) return;
+        if (hasBlacklistedEnchantment(living.getMainHandItem())) return;
+
+        var effect = living.getEffect(ModEffects.BOUNTY_EFFECT.get());
+        if (effect == null) return;
+
+        var potionLvl = effect.getAmplifier() + 1;
+        event.setLootingLevel(event.getLootingLevel() + potionLvl);
     }
 }
