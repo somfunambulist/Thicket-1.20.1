@@ -3,10 +3,9 @@ package net.somfunambulist.thicket.event;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraftforge.event.entity.living.LootingLevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -21,7 +20,13 @@ public class BountyEvents {
 
     @SubscribeEvent
     public static void bountyPotionEffectModification(LootingLevelEvent event) {
-        var effect = event.getEntity().getEffect(ModEffects.BOUNTY_EFFECT.get());
+        if (event.getDamageSource() == null) return;
+
+        var attacker = event.getDamageSource().getDirectEntity();
+        if (!(attacker instanceof LivingEntity living)) return;
+        if (hasBlacklistedEnchantment(living.getMainHandItem())) return;
+
+        var effect = living.getEffect(ModEffects.BOUNTY_EFFECT.get());
         if (effect == null) return;
 
         var potionLvl = effect.getAmplifier() + 1;
