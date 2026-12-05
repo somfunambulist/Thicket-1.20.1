@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "net.somfunambulist.thicket.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "thicket.refmap.json",
+  "mixins": [
+    "BountyMixin",
+    "LootParamsBuilderAccessor"
+  ],
+  "client": [],
+  "minVersion": "0.8"
+}

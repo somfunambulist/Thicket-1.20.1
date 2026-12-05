@@ -15,6 +15,8 @@ public class ModEffects {
     public static final RegistryObject<MobEffect> ANOINTED_EFFECT = MOB_EFFECTS.register("anointed",
             () -> new AnointedEffect(MobEffectCategory.BENEFICIAL, 0xf9ca6f));
 
+    public static final RegistryObject<MobEffect> BOUNTY_EFFECT = MOB_EFFECTS.register("bounty", BountyEffect::new);
+
     public static void register(IEventBus eventBus) {
         MOB_EFFECTS.register(eventBus);
     }
