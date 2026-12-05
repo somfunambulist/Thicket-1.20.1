@@ -30,7 +30,7 @@ public class BountyEvents {
         if (effect == null) return;
 
         var potionLvl = effect.getAmplifier() + 1;
-        event.setLootingLevel(Math.max(event.getLootingLevel(), potionLvl));
+        event.setLootingLevel(event.getLootingLevel() + potionLvl);
     }
 
     /**

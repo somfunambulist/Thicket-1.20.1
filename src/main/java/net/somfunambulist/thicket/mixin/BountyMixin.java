@@ -55,7 +55,7 @@ public abstract class BountyMixin {
 
         var enchantments = tool.getAllEnchantments();
         for (var e : ENCHANTMENTS_GRANTED) {
-            enchantments.merge(e, potionLvl, Integer::max);
+            enchantments.merge(e, potionLvl, Integer::sum);
         }
 
         var modified = tool.copy();
