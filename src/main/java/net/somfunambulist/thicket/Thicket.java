@@ -4,12 +4,15 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.brewing.BrewingRecipeRegistry;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -23,6 +26,9 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.somfunambulist.thicket.block.ModBlocks;
 import net.somfunambulist.thicket.block.compat.*;
 import net.somfunambulist.thicket.block.entity.ModBlockEntities;
+import net.somfunambulist.thicket.capability.emblaming.EmbalmingCapability;
+import net.somfunambulist.thicket.capability.emblaming.EmbalmingCapabilityProvider;
+import net.somfunambulist.thicket.capability.emblaming.IEmbalmingCapability;
 import net.somfunambulist.thicket.effect.ModEffects;
 import net.somfunambulist.thicket.enchantment.ModEnchantments;
 import net.somfunambulist.thicket.entity.ModEntities;
@@ -34,7 +40,6 @@ import net.somfunambulist.thicket.item.ModItems;
 import net.minecraft.client.renderer.Sheets;
 import net.somfunambulist.thicket.painting.ModPaintings;
 import net.somfunambulist.thicket.potion.BetterBrewingRecipe;
-import net.somfunambulist.thicket.tags.ModBlockTags;
 import net.somfunambulist.thicket.util.CommonProxy;
 import net.somfunambulist.thicket.client.ClientProxy;
 import net.somfunambulist.thicket.util.ModWoodTypes;
@@ -47,7 +52,7 @@ public class Thicket {
     public static final CommonProxy Proxy = DistExecutor.safeRunForDist(() -> ClientProxy::new, () -> CommonProxy::new);
 
     public static final String MOD_ID = "thicket";
-    private static final Logger LOGGER = LogUtils.getLogger();
+    public static final Logger LOGGER = LogUtils.getLogger();
 
     public Thicket() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -133,6 +138,15 @@ public class Thicket {
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
 
+    }
+
+    @SubscribeEvent
+    public void attachWorldCaps(AttachCapabilitiesEvent<Level> event) {
+        if (event.getObject().isClientSide()) return;
+        // Create a shared lazy embalming capability instance, reuse for provider, and listen when it's invalidated
+        final LazyOptional<IEmbalmingCapability> inst = LazyOptional.of(EmbalmingCapability::new);
+        event.addCapability(IEmbalmingCapability.ID, new EmbalmingCapabilityProvider(inst));
+        event.addListener(inst::invalidate);
     }
 
     @Mod.EventBusSubscriber(modid = MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)

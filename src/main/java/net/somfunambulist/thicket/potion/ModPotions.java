@@ -12,7 +12,6 @@ import static net.somfunambulist.thicket.effect.ModEffects.BOUNTY_EFFECT;
 
 public class ModPotions {
     public static final DeferredRegister<Potion> POTIONS = DeferredRegister.create(ForgeRegistries.POTIONS, Thicket.MOD_ID);
-    public static final RegistryObject<Potion> BOUNTY_POTION = POTIONS.register("bounty_potion", () -> new Potion(new MobEffectInstance(BOUNTY_EFFECT.get(), 3600)));
 
     public static void register(IEventBus eventBus) {
         POTIONS.register(eventBus);

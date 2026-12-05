@@ -12,7 +12,7 @@ public class EnchantmentUtils {
     public static final TagKey<Enchantment> BLACKLISTED_ENCHANTMENTS =
             TagKey.create(Registries.ENCHANTMENT, new ResourceLocation(Thicket.MOD_ID, "incompatible_with_bounty"));
 
-O    /**
+    /**
      * Determines if the stack has any #thicket:incompatible_with_bounty
      *
      * @param stack The stack in question
