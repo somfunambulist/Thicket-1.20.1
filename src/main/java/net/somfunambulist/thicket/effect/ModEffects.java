@@ -15,7 +15,7 @@ public class ModEffects {
 
     public static final RegistryObject<MobEffect> BOUNTY_EFFECT = MOB_EFFECTS.register("bounty", () -> new GenericEffect(MobEffectCategory.BENEFICIAL, 0xe9cc2d));
 
-    public static final RegistryObject<MobEffect> EMBALMING_EFFECT = MOB_EFFECTS.register("embalming", () -> new GenericEffect(MobEffectCategory.BENEFICIAL, 0x000000));
+    public static final RegistryObject<MobEffect> EMBALMING_EFFECT = MOB_EFFECTS.register("embalmed", () -> new GenericEffect(MobEffectCategory.BENEFICIAL, 0x000000));
 
     public static void register(IEventBus eventBus) {
         MOB_EFFECTS.register(eventBus);

@@ -192,5 +192,9 @@
   "enchantment.thicket.occult": "Occult",
 
   "effect.thicket.anointed": "Anointed",
-  "effect.thicket.bounty": "Bounty"
+  "effect.thicket.bounty": "Bounty",
+  "effect.thicket.embalmed": "Embalmed",
+
+
+  "thicket.mummified.player": "Mummified %s"
 }
