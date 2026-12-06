@@ -2,6 +2,7 @@ package net.somfunambulist.thicket.worldgen.tree;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.level.LevelSimulatedReader;
@@ -38,30 +39,23 @@ public class PearFoliagePlacer extends FoliagePlacer {
                                  @NotNull RandomSource random,
                                  @NotNull TreeConfiguration config,
                                  int trunkHeight,
-                                 FoliageAttachment attachment,
+                                 @NotNull FoliageAttachment attachment,
                                  int foliageHeight,
                                  int foliageRadius,
                                  int offset) {
+        for (var y = 0; y < height; y++) {
+            var vertPos = y / (float) Math.max(1, height - 1);
+            var radFlr = Mth.floor(getLayerRadius(vertPos, foliageRadius));
 
+            for (var x = -radFlr; x <= radFlr; x++) {
+                for (var z = -radFlr; z <= radFlr; z++) {
+                    var corner = Math.abs(x) == radFlr && Math.abs(z) == radFlr;
+                    if (corner && shouldOmitCorner(vertPos, radFlr, random)) continue;
 
-        var center = attachment.pos();
-        for (var layer = 0; layer <= foliageHeight; layer++) {
-            // Progress from the narrow top toward the broad bottom.
-            var progress = (float) layer / foliageHeight;
-            var profile = progress < 0.65F ? progress / 0.65F : 1.0F - ((progress - 0.65F) / 0.35F) * 0.35F;
-            var radius = Math.round(foliageRadius * profile);
-
-//            var x = (float) layer / foliageHeight;
-//            var profile = (float) Math.sin(x * Math.PI / 2.0);
-//
-//            var radius = Math.round(foliageRadius * profile);
-//
-            if (layer == foliageHeight) {
-                radius = Math.max(1, foliageRadius - 1);
+                    var pos = attachment.pos().above(y + offset).offset(x, 0, z);
+                    tryPlaceLeaf(level, foliageSetter, random, config, pos);
+                }
             }
-
-            var layerPos = center.below(layer - offset);
-            this.placeLeavesRow(level, foliageSetter, random, config, layerPos, radius, 0, attachment.doubleTrunk());
         }
     }
 
@@ -72,7 +66,30 @@ public class PearFoliagePlacer extends FoliagePlacer {
                                          int z,
                                          int radius,
                                          boolean giantTrunk) {
-        // Make sure the edges are round rather than blocky/square
-        return x * x + z * z > radius * radius;
+        return false;
+    }
+
+    private boolean shouldOmitCorner(float vertPos, int radius, RandomSource random) {
+        // TODO: stop making assumptions on radius.
+        if (radius == 2) {
+            if (vertPos > 0.1f && vertPos < 0.3f) return random.nextBoolean();
+            return true;
+        }
+
+        if (radius == 1) {
+            if (vertPos >= 0.7f) return random.nextBoolean();
+        }
+
+        return false;
+    }
+
+    private float getLayerRadius(float vertPos, int foliageRadius) {
+        if (vertPos >= 0.8f) return Mth.lerp(((vertPos - 0.8f) / 0.2f), foliageRadius * 0.5f, 0);
+        if (vertPos >= 0.5f) return foliageRadius * 0.5f;
+        return foliageRadius;
+    }
+
+    private float smoothstep(float t) {
+        return t * t * (3.0f - 2.0f * t);
     }
 }
