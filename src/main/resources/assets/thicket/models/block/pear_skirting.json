@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "thicket:block/pear_skirting_end",
+    "side": "thicket:block/pear_skirting"
+  }
+}

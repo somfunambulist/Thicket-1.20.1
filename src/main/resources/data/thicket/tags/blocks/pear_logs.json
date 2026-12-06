@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "thicket:pear_log",
+    "thicket:pear_wood",
+    "thicket:stripped_pear_log",
+    "thicket:stripped_pear_wood"
+  ]
+}

@@ -109,6 +109,22 @@ public class ModItems {
     public static final RegistryObject<Item> SASSAFRAS_CHEST_BOAT = ITEMS.register("sassafras_chest_boat",
             () -> new ModBoatItem(true, ModBoatEntity.Type.SASSAFRAS, new Item.Properties().stacksTo(1)));
 
+    public static final RegistryObject<Item> PEAR_SIGN = ITEMS.register("pear_sign",
+            () -> new SignItem(new Item.Properties().stacksTo(16), ModBlocks.PEAR_SIGN.get(), ModBlocks.PEAR_WALL_SIGN.get()));
+    public static final RegistryObject<Item> PEAR_HANGING_SIGN = ITEMS.register("pear_hanging_sign",
+            () -> new HangingSignItem(ModBlocks.PEAR_HANGING_SIGN.get(), ModBlocks.PEAR_WALL_HANGING_SIGN.get(),
+                    new Item.Properties().stacksTo(16)));
+
+    public static final RegistryObject<Item> PEAR_BOAT = ITEMS.register("pear_boat",
+            () -> new ModBoatItem(false, ModBoatEntity.Type.PEAR, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> PEAR_CHEST_BOAT = ITEMS.register("pear_chest_boat",
+            () -> new ModBoatItem(true, ModBoatEntity.Type.PEAR, new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> PEAR = ITEMS.register("pear",
+            () -> new Item(new Item.Properties().food(ModFoodProperties.PEAR)));
+    public static final RegistryObject<Item> GOLDEN_PEAR = ITEMS.register("golden_pear",
+            () -> new Item(new Item.Properties().food(ModFoodProperties.GOLDEN_PEAR)));
+
     public static final RegistryObject<Item> MUMMY_SPAWN_EGG = ITEMS.register("mummy_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.MUMMY, 0x59503b, 0xab946c, new Item.Properties()));
 
     //template setup ===================================================================================================

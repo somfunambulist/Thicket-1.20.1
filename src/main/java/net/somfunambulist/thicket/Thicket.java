@@ -109,6 +109,9 @@ public class Thicket {
             ComposterBlock.COMPOSTABLES.put(ModBlocks.HELIOTROPE.get().asItem(), 0.30F);
             ComposterBlock.COMPOSTABLES.put(ModBlocks.SASSAFRAS_SAPLING.get().asItem(), 0.30F);
             ComposterBlock.COMPOSTABLES.put(ModBlocks.SASSAFRAS_LEAVES.get().asItem(), 0.30F);
+            ComposterBlock.COMPOSTABLES.put(ModBlocks.PEAR_SAPLING.get().asItem(), 0.30F);
+            ComposterBlock.COMPOSTABLES.put(ModBlocks.PEAR_LEAVES.get().asItem(), 0.30F);
+            ComposterBlock.COMPOSTABLES.put(ModItems.PEAR.get(), 0.65F);
             ComposterBlock.COMPOSTABLES.put(ModBlocks.FIREMILK_MUSHROOM.get().asItem(), 0.30F);
             ComposterBlock.COMPOSTABLES.put(ModItems.MISTLETOE.get().asItem(), 0.30F);
             ComposterBlock.COMPOSTABLES.put(ModBlocks.MISTLETOE_LEAVES.get().asItem(), 0.30F);
@@ -117,6 +120,7 @@ public class Thicket {
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.MYRRH_SAPLING.getId(), ModBlocks.POTTED_MYRRH_SAPLING);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.BOSWELLIA_SAPLING.getId(), ModBlocks.POTTED_BOSWELLIA_SAPLING);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.SASSAFRAS_SAPLING.getId(), ModBlocks.POTTED_SASSAFRAS_SAPLING);
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.PEAR_SAPLING.getId(), ModBlocks.POTTED_PEAR_SAPLING);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.FIREMILK_MUSHROOM.getId(), ModBlocks.POTTED_FIREMILK_MUSHROOM);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.HELIOTROPE.getId(), ModBlocks.POTTED_HELIOTROPE);
 
@@ -160,6 +164,7 @@ public class Thicket {
                 Sheets.addWoodType(ModWoodTypes.MYRRH);
                 Sheets.addWoodType(ModWoodTypes.BOSWELLIA);
                 Sheets.addWoodType(ModWoodTypes.SASSAFRAS);
+                Sheets.addWoodType(ModWoodTypes.PEAR);
 
                 EntityRenderers.register(ModEntities.MOD_BOAT.get(), pContext -> new ModBoatRenderer<>(pContext, false));
                 EntityRenderers.register(ModEntities.MOD_CHEST_BOAT.get(), pContext -> new ModBoatRenderer<>(pContext, true));

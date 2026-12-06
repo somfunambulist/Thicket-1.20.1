@@ -24,4 +24,10 @@ public class ModModelLayers {
     public static final ModelLayerLocation BOSWELLIA_CHEST_BOAT_LAYER = new ModelLayerLocation(
             new ResourceLocation(Thicket.MOD_ID, "chest_boat/boswellia"), "main");
 
+    public static final ModelLayerLocation PEAR_BOAT_LAYER = new ModelLayerLocation(
+            new ResourceLocation(Thicket.MOD_ID, "boat/pear"), "main");
+
+    public static final ModelLayerLocation PEAR_CHEST_BOAT_LAYER = new ModelLayerLocation(
+            new ResourceLocation(Thicket.MOD_ID, "chest_boat/pear"), "main");
+
 }

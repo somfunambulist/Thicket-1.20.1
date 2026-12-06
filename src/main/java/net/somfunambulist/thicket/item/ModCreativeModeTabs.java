@@ -127,23 +127,6 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.FRANKINCENSE_BUNDLE.get());
                         output.accept(ModItems.SUNFLOWER_OIL.get());
                         output.accept(ModItems.ANOINTING_OIL.get());
-                        //hazel supporting features
-                        output.accept(ModBlocks.FIREMILK_MUSHROOM.get());
-                        output.accept(ModBlocks.FIREMILK_MUSHROOM_BLOCK.get());
-                        output.accept(ModBlocks.DARK_FIREMILK_MUSHROOM_BLOCK.get());
-                        output.accept(ModBlocks.MISTLETOE_LEAVES.get());
-                        output.accept(ModBlocks.BLOOMING_MISTLETOE_LEAVES.get());
-                        output.accept(ModItems.MISTLETOE.get());
-                        output.accept(ModItems.ENCHANTED_MISTLETOE.get());
-                        output.accept(ModItems.GOLD_SICKLE.get());
-                        output.accept(ModBlocks.HELIOTROPE.get());
-                        //output.accept(ModItems.APOCRYPHAL_SMITHING_TEMPLATE.get());
-                        output.accept(ModItems.CRUXWOOD_PICKAXE.get());
-                        output.accept(ModItems.CRUXWOOD_SHOVEL.get());
-                        output.accept(ModItems.CRUXWOOD_AXE.get());
-                        output.accept(ModItems.CRUXWOOD_HOE.get());
-                        output.accept(ModItems.CRUXWOOD_SWORD.get());
-                        output.accept(ModItems.CRUXWOOD_BOW.get());
                         //sassafras=====================================================================================
                         output.accept(ModBlocks.SASSAFRAS_SAPLING.get());
                         output.accept(ModBlocks.SASSAFRAS_LEAVES.get());
@@ -166,7 +149,47 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.SASSAFRAS_HANGING_SIGN.get());
                         output.accept(ModItems.SASSAFRAS_BOAT.get());
                         output.accept(ModItems.SASSAFRAS_CHEST_BOAT.get());
-                        output.accept(ModItems.MUMMY_SPAWN_EGG.get());
+                        //pear==========================================================================================
+                        output.accept(ModBlocks.PEAR_SAPLING.get());
+                        output.accept(ModBlocks.PEAR_LEAVES.get());
+                        output.accept(ModBlocks.PEAR_LOG.get());
+                        output.accept(ModBlocks.PEAR_WOOD.get());
+                        output.accept(ModBlocks.STRIPPED_PEAR_LOG.get());
+                        output.accept(ModBlocks.STRIPPED_PEAR_WOOD.get());
+                        output.accept(ModBlocks.PEAR_PLANKS.get());
+                        output.accept(ModBlocks.PEAR_CARVING.get());
+                        output.accept(ModBlocks.PEAR_SKIRTING.get());
+                        output.accept(ModBlocks.PEAR_SLAB.get());
+                        output.accept(ModBlocks.PEAR_STAIRS.get());
+                        output.accept(ModBlocks.PEAR_BUTTON.get());
+                        output.accept(ModBlocks.PEAR_PRESSURE_PLATE.get());
+                        output.accept(ModBlocks.PEAR_FENCE.get());
+                        output.accept(ModBlocks.PEAR_FENCE_GATE.get());
+                        output.accept(ModBlocks.PEAR_DOOR.get());
+                        output.accept(ModBlocks.PEAR_TRAPDOOR.get());
+                        output.accept(ModItems.PEAR_SIGN.get());
+                        output.accept(ModItems.PEAR_HANGING_SIGN.get());
+                        output.accept(ModItems.PEAR_BOAT.get());
+                        output.accept(ModItems.PEAR_CHEST_BOAT.get());
+                        output.accept(ModItems.PEAR.get());
+                        output.accept(ModItems.GOLDEN_PEAR.get());
+                        //hazel supporting features
+                        output.accept(ModBlocks.FIREMILK_MUSHROOM.get());
+                        output.accept(ModBlocks.FIREMILK_MUSHROOM_BLOCK.get());
+                        output.accept(ModBlocks.DARK_FIREMILK_MUSHROOM_BLOCK.get());
+                        output.accept(ModBlocks.MISTLETOE_LEAVES.get());
+                        output.accept(ModBlocks.BLOOMING_MISTLETOE_LEAVES.get());
+                        output.accept(ModItems.MISTLETOE.get());
+                        output.accept(ModItems.ENCHANTED_MISTLETOE.get());
+                        output.accept(ModItems.GOLD_SICKLE.get());
+                        output.accept(ModBlocks.HELIOTROPE.get());
+                        //output.accept(ModItems.APOCRYPHAL_SMITHING_TEMPLATE.get());
+                        output.accept(ModItems.CRUXWOOD_PICKAXE.get());
+                        output.accept(ModItems.CRUXWOOD_SHOVEL.get());
+                        output.accept(ModItems.CRUXWOOD_AXE.get());
+                        output.accept(ModItems.CRUXWOOD_HOE.get());
+                        output.accept(ModItems.CRUXWOOD_SWORD.get());
+                        output.accept(ModItems.CRUXWOOD_BOW.get());
                         //other blocks==================================================================================
                         //output.accept(ModBlocks.SUSPICIOUS_ROOTS.get());
                         //modded compat
@@ -201,6 +224,8 @@ public class ModCreativeModeTabs {
                             output.accept(AbyssalDecorBlocks.BLACKWOOD_CARVING.get());
                             output.accept(AbyssalDecorBlocks.BLACKWOOD_SKIRTING.get());
                         }
+                        //mob eggs======================================================================================
+                        output.accept(ModItems.MUMMY_SPAWN_EGG.get());
 
                     })).build());
 

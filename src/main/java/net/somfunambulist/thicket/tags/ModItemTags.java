@@ -13,5 +13,6 @@ public class ModItemTags {
     public static final TagKey<Item> MYRRH_LOGS = TagKey.create(Registries.ITEM, Thicket.modPrefix("myrrh_logs"));
     public static final TagKey<Item> BOSWELLIA_LOGS = TagKey.create(Registries.ITEM, Thicket.modPrefix("boswellia_logs"));
     public static final TagKey<Item> SASSAFRAS_LOGS = TagKey.create(Registries.ITEM, Thicket.modPrefix("sassafras_logs"));
+    public static final TagKey<Item> PEAR_LOGS = TagKey.create(Registries.ITEM, Thicket.modPrefix("pear_logs"));
 
 }

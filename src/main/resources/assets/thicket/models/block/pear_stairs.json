@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "thicket:block/pear_planks",
+    "side": "thicket:block/pear_planks",
+    "top": "thicket:block/pear_planks"
+  }
+}

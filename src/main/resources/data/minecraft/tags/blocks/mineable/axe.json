@@ -100,6 +100,22 @@
     "thicket:sassafras_carving",
     "thicket:sassafras_skirting",
 
+    "thicket:pear_log",
+    "thicket:pear_wood",
+    "thicket:stripped_pear_log",
+    "thicket:stripped_pear_wood",
+    "thicket:pear_planks",
+    "thicket:pear_slab",
+    "thicket:pear_button",
+    "thicket:pear_pressure_plate",
+    "thicket:pear_stairs",
+    "thicket:pear_fence",
+    "thicket:pear_fence_gate",
+    "thicket:pear_door",
+    "thicket:pear_trapdoor",
+    "thicket:pear_carving",
+    "thicket:pear_skirting",
+
     "thicket:firemilk_mushroom_block",
     "thicket:dark_firemilk_mushroom_block",
     {

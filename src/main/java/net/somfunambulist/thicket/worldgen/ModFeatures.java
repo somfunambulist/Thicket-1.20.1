@@ -20,6 +20,7 @@ public class ModFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> MYRRH_KEY = registerKey("myrrh");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BOSWELLIA_KEY = registerKey("boswellia");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SASSAFRAS_KEY = registerKey("sassafras");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PEAR_KEY = registerKey("pear");
     public static final ResourceKey<ConfiguredFeature<?, ?>> HUGE_FIREMILK_KEY = registerKey("huge_firemilk_mushroom");
 
     public static RegistryObject<Feature<?>> HUGE_FIREMILK_PLACED = FeatureRegistry.register("huge_firemilk_mushroom", () -> new HugeFiremilkFeature(HugeFiremilkConfiguration.CODEC));
