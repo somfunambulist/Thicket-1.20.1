@@ -35,10 +35,7 @@ public abstract class BountyMixin {
     public abstract <T> T getOptionalParameter(LootContextParam<T> pParameter);
 
     @Inject(method = "create", at = @At("HEAD"))
-    private void thicket_1_20_1$applyBounty(
-            LootContextParamSet pParams,
-            CallbackInfoReturnable<LootParams> cir
-    ) {
+    private void thicket_1_20_1$applyBounty(LootContextParamSet pParams, CallbackInfoReturnable<LootParams> cir) {
         if (thicket_1_20_1$bountyApplied) return;
 
         var entity = this.getOptionalParameter(LootContextParams.THIS_ENTITY);
@@ -61,9 +58,7 @@ public abstract class BountyMixin {
         var modified = tool.copy();
         EnchantmentHelper.setEnchantments(enchantments, modified);
         // Replace the tool in the loot context
-        ((LootParamsBuilderAccessor) this)
-                .getParams()
-                .put(LootContextParams.TOOL, modified);
+        ((LootParamsBuilderAccessor) this).getParams().put(LootContextParams.TOOL, modified);
 
         thicket_1_20_1$bountyApplied = true;
     }
