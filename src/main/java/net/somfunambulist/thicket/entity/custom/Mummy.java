@@ -6,7 +6,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.contents.TranslatableContents;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -25,7 +24,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.somfunambulist.thicket.Thicket;
 import net.somfunambulist.thicket.capability.emblaming.EmbalmingCapability;
 import net.somfunambulist.thicket.entity.ModEntities;
 import org.jetbrains.annotations.NotNull;
@@ -156,21 +154,21 @@ public class Mummy extends Husk {
 
     @Override
     protected void dropAllDeathLoot(@NotNull DamageSource damageSource) {
-        var player = level().getPlayerByUUID(this.playerId);
+        if (this.deathId == null) return;
 
         var cap = this.level().getCapability(EmbalmingCapability.CAPABILITY).orElseThrow(RuntimeException::new);
         var drops = cap.popDeath(this.deathId);
+        drops.stream().map(stack -> new ItemEntity(this.level(), this.getX(), this.getY(), this.getZ(), stack)).forEach(x -> level().addFreshEntity(x));
 
-        if (player instanceof ServerPlayer sPlayer) {
+        // Advancement grants can come after
+        if (this.playerId == null) return;
+        if (this.level().getPlayerByUUID(this.playerId) instanceof ServerPlayer sPlayer) {
             if (damageSource.is(FELL_OUT_OF_WORLD)) {
                 GrantAdvancement(sPlayer, "mummy_voided_out");
-                return;
             } else {
                 GrantAdvancement(sPlayer, "grave_robbing");
             }
         }
-
-        drops.stream().map(stack -> new ItemEntity(this.level(), this.getX(), this.getY(), this.getZ(), stack)).forEach(x -> level().addFreshEntity(x));
     }
 
     @Override
