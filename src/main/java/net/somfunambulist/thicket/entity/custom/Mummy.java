@@ -11,21 +11,18 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
-import net.minecraft.world.entity.ai.goal.*;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.ZombieAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.animal.IronGolem;
-import net.minecraft.world.entity.animal.Turtle;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Husk;
-import net.minecraft.world.entity.monster.Zombie;
-import net.minecraft.world.entity.monster.ZombifiedPiglin;
-import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.somfunambulist.thicket.Thicket;
@@ -36,6 +33,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.UUID;
 
 import static net.minecraft.world.damagesource.DamageTypes.FELL_OUT_OF_WORLD;
+import static net.somfunambulist.thicket.util.CommonProxy.GrantAdvancement;
 
 public class Mummy extends Husk {
     protected boolean isDormant = false;
@@ -46,6 +44,14 @@ public class Mummy extends Husk {
         super(pEntityType, pLevel);
     }
 
+    /**
+     * Creates and spawns a new mummy -- this mummy is set up with the deathId and associated playerId, but is also set
+     * dormant, matches rotation with the player's, and is set to persist and have barely any health for easy item recovery
+     *
+     * @param player  The player that died
+     * @param level   The level in which the player died
+     * @param deathId The UUID of the deathId which is stored in EmbalmingCapability
+     */
     public static void createForDeath(Player player, Level level, UUID deathId) {
         var mummy = new Mummy(ModEntities.MUMMY.get(), level);
         mummy.deathId = deathId;
@@ -53,7 +59,7 @@ public class Mummy extends Husk {
 
         mummy.setPos(player.getPosition(0.0F));
 
-        mummy.setHealth(0.1F);
+        mummy.setHealth(0.000001F);
         mummy.setPersistenceRequired();
         mummy.setCustomName(GetMummyName(player).withStyle(ChatFormatting.GRAY));
         mummy.setCustomNameVisible(true);
@@ -67,6 +73,15 @@ public class Mummy extends Husk {
         level.addFreshEntity(mummy);
     }
 
+    /**
+     * Creates and spawns a new mummy -- this mummy is *not* dormant, and in fact has extra health, an infinite
+     * Strength 4 and Resistance poteion effect. Since the player has keep inventory on, the risk here is basically
+     * none and since this mob doesn't have an associated deathId or playerId mapped to it, you can realistically
+     * ignore it if you wanted to.
+     *
+     * @param player The player that died
+     * @param level  The level in which the player died
+     */
     public static void createForKeepInvEasterEgg(Player player, Level level) {
         var mummy = new Mummy(ModEntities.MUMMY.get(), level);
         mummy.setPos(player.getPosition(0.0F));
@@ -84,12 +99,10 @@ public class Mummy extends Husk {
         // TODO: Advancements?
     }
 
-
     /**
      * Sets whether the mummy should lie dormant or not.
-     * Upon call, it clears out all goals of the entity, and then re-registers them. This is important because
-     * super.registerGoals() calls addBehaviourGoals(), which we have overridden in this class to be NOOP
-     * if this.isDormant, but if we should *not* be still, it'll activate the vanilla zombie goals
+     * Upon call, it clears out all goals of the entity, and then re-registers them. This ensures that when the
+     * dormancy state changes, the mummy behaves correctly - either wanders around, or doesn't.
      *
      * @param isDormant Whether the mummy should be still or not
      */
@@ -102,11 +115,23 @@ public class Mummy extends Husk {
     public boolean isDormant() {return this.isDormant;}
 
     @Override
+    protected void registerGoals() {
+        if (this.isDormant()) return;
+
+        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+        this.goalSelector.addGoal(2, new ZombieAttackGoal(this, 1.0D, false));
+        this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 1.0D));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(
+                this, Player.class, true, (e) -> e.level().getDifficulty() != Difficulty.PEACEFUL)
+        );
+    }
+
+    @Override
     public void addAdditionalSaveData(@NotNull CompoundTag comp) {
         super.addAdditionalSaveData(comp);
         comp.putBoolean("IsDormant", this.isDormant());
-        comp.putUUID("DeathID", this.deathId);
-        comp.putUUID("PlayerID", this.playerId);
+        if (this.deathId != null) comp.putUUID("DeathID", this.deathId);
+        if (this.playerId != null) comp.putUUID("PlayerID", this.playerId);
     }
 
     @Override
@@ -145,8 +170,7 @@ public class Mummy extends Husk {
             }
         }
 
-        drops.stream().map(stack -> new ItemEntity(this.level(), this.getX(), this.getY(), this.getZ(), stack))
-             .forEach(x -> level().addFreshEntity(x));
+        drops.stream().map(stack -> new ItemEntity(this.level(), this.getX(), this.getY(), this.getZ(), stack)).forEach(x -> level().addFreshEntity(x));
     }
 
     @Override
@@ -199,17 +223,6 @@ public class Mummy extends Husk {
     }
 
     @Override
-    protected void registerGoals() {
-        if (this.isDormant()) return;
-
-        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
-        this.goalSelector.addGoal(2, new ZombieAttackGoal(this, 1.0D, false));
-        this.goalSelector.addGoal(6, new MoveThroughVillageGoal(this, 1.0D, true, 4, this::canBreakDoors));
-        this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 1.0D));
-        this.targetSelector.addGoal(1, (new HurtByTargetGoal(this)).setAlertOthers(ZombifiedPiglin.class));
-    }
-
-    @Override
     protected void addBehaviourGoals() {}
 
     /**
@@ -225,18 +238,5 @@ public class Mummy extends Husk {
         } catch (CommandSyntaxException e) {
             return Component.empty().append(e.getMessage());
         }
-    }
-
-    /**
-     * Grants a Thicket advancement to the given player
-     *
-     * @param player         The (server) player to aware the advancement to
-     * @param advancementKey The resource location path for the advancement
-     */
-    private static void GrantAdvancement(ServerPlayer player, String advancementKey) {
-        var advancementId = new ResourceLocation(Thicket.MOD_ID, advancementKey);
-        var advancement = player.server.getAdvancements().getAdvancement(advancementId);
-        if (advancement == null) return;
-        player.getAdvancements().award(advancement, advancementKey);
     }
 }

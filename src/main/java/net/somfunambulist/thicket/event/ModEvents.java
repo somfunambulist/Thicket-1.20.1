@@ -1,5 +1,6 @@
 package net.somfunambulist.thicket.event;
 
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -14,6 +15,7 @@ import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.living.LivingUseTotemEvent;
 import net.minecraftforge.event.entity.living.LootingLevelEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.village.VillagerTradesEvent;
@@ -30,6 +32,7 @@ import net.somfunambulist.thicket.item.custom.AnointingOilItem;
 import javax.annotation.Nullable;
 
 import static net.minecraft.world.level.GameRules.RULE_KEEPINVENTORY;
+import static net.somfunambulist.thicket.util.CommonProxy.GrantAdvancement;
 import static net.somfunambulist.thicket.util.EnchantmentUtils.hasBlacklistedEnchantment;
 
 @Mod.EventBusSubscriber(modid = Thicket.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
@@ -112,5 +115,21 @@ public class ModEvents {
         var deathId = cap.pushDeath(drops);
         // Finally create our boi
         Mummy.createForDeath(player, level, deathId);
+    }
+
+    @SubscribeEvent
+    public static void onTotemConsumed(LivingUseTotemEvent event) {
+        var entity = event.getEntity();
+        var effect = entity.getEffect(ModEffects.EMBALMING_EFFECT.get());
+        if (effect == null) return;
+
+        event.setCanceled(true);
+        // Act like we consume the totem
+        event.getTotem().shrink(1);
+        entity.level().broadcastEntityEvent(entity, (byte)35);
+
+        if (entity instanceof ServerPlayer sPlayer) {
+            GrantAdvancement(sPlayer, "interception");
+        }
     }
 }
