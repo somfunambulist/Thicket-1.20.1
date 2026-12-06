@@ -180,6 +180,9 @@
 
   "entity.thicket.mod_chest_boat": "Chest Boat",
 
+  "entity.thicket.mummy": "Mummy",
+  "item.thicket.mummy_spawn_egg": "Mummy Spawn Egg",
+
   "upgrade.thicket.apocryphal_upgrade": "Apocryphal Upgrade",
   "item.thicket.smithing_template.apocryphal_upgrade.applies_to": "Wooden Equipment",
   "item.thicket.smithing_template.apocryphal_upgrade.ingredients": "Enchanted Mistletoe",

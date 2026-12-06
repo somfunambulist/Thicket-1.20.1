@@ -109,7 +109,7 @@ public class ModItems {
     public static final RegistryObject<Item> SASSAFRAS_CHEST_BOAT = ITEMS.register("sassafras_chest_boat",
             () -> new ModBoatItem(true, ModBoatEntity.Type.SASSAFRAS, new Item.Properties().stacksTo(1)));
 
-    public static final RegistryObject<Item> MUMMY_SPAWN_EGG = ITEMS.register("mummy_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.MUMMY, 0x59503b, 0xab946c, new Item.Properties()));
+    public static final RegistryObject<Item> MUMMY_SPAWN_EGG = ITEMS.register("mummy_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.MUMMY, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
 
     //template setup ===================================================================================================
     private static final ChatFormatting TITLE_FORMAT = ChatFormatting.GRAY;
