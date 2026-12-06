@@ -125,7 +125,7 @@ public class ModItems {
     public static final RegistryObject<Item> GOLDEN_PEAR = ITEMS.register("golden_pear",
             () -> new Item(new Item.Properties().food(ModFoodProperties.GOLDEN_PEAR)));
 
-    public static final RegistryObject<Item> MUMMY_SPAWN_EGG = ITEMS.register("mummy_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.MUMMY, 0x59503b, 0xab946c, new Item.Properties()));
+    public static final RegistryObject<Item> MUMMY_SPAWN_EGG = ITEMS.register("mummy_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.MUMMY, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
 
     //template setup ===================================================================================================
     private static final ChatFormatting TITLE_FORMAT = ChatFormatting.GRAY;
