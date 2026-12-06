@@ -1,9 +1,11 @@
 package net.somfunambulist.thicket.event;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -11,6 +13,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LootingLevelEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.village.VillagerTradesEvent;
@@ -18,12 +21,15 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.somfunambulist.thicket.Thicket;
+import net.somfunambulist.thicket.capability.emblaming.EmbalmingCapability;
 import net.somfunambulist.thicket.effect.ModEffects;
+import net.somfunambulist.thicket.entity.custom.Mummy;
 import net.somfunambulist.thicket.item.ModItems;
 import net.somfunambulist.thicket.item.custom.AnointingOilItem;
 
 import javax.annotation.Nullable;
 
+import static net.minecraft.world.level.GameRules.RULE_KEEPINVENTORY;
 import static net.somfunambulist.thicket.util.EnchantmentUtils.hasBlacklistedEnchantment;
 
 @Mod.EventBusSubscriber(modid = Thicket.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
@@ -84,5 +90,27 @@ public class ModEvents {
 
         var potionLvl = effect.getAmplifier() + 1;
         event.setLootingLevel(event.getLootingLevel() + potionLvl);
+    }
+
+    @SubscribeEvent
+    public static void embalmingDeathEvent(LivingDropsEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        // Obvious check for the effect on the player
+        var effect = player.getEffect(ModEffects.EMBALMING_EFFECT.get());
+        if (effect == null) return;
+        // If the world has keep inventory, we have a special case :D
+        var level = player.level();
+        if (level.getGameRules().getRule(RULE_KEEPINVENTORY).get()) {
+            Mummy.createForKeepInvEasterEgg(player, level);
+            return;
+        }
+        // Capture the drops, and then clear the drop entities
+        var drops = event.getDrops().stream().map(ItemEntity::getItem).toList();
+        event.getDrops().clear();
+        // Store the drops in the capability
+        var cap = level.getCapability(EmbalmingCapability.CAPABILITY).orElseThrow(RuntimeException::new);
+        var deathId = cap.pushDeath(drops);
+        // Finally create our boi
+        Mummy.createForDeath(player, level, deathId);
     }
 }
