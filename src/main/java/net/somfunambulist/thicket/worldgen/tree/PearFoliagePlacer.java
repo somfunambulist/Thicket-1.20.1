@@ -13,11 +13,11 @@ import net.somfunambulist.thicket.worldgen.ModFeatures;
 import org.jetbrains.annotations.NotNull;
 
 public class PearFoliagePlacer extends FoliagePlacer {
-    public static final Codec<PearFoliagePlacer> CODEC = RecordCodecBuilder.create(instance -> foliagePlacerParts(instance).and(Codec.intRange(1, 16).fieldOf("height").forGetter(placer -> placer.height)).apply(instance, PearFoliagePlacer::new));
+    public static final Codec<PearFoliagePlacer> CODEC = RecordCodecBuilder.create(instance -> foliagePlacerParts(instance).and(IntProvider.codec(1, 16).fieldOf("height").forGetter(placer -> placer.height)).apply(instance, PearFoliagePlacer::new));
 
-    private final int height;
+    private final IntProvider height;
 
-    public PearFoliagePlacer(IntProvider radius, IntProvider offset, int height) {
+    public PearFoliagePlacer(IntProvider radius, IntProvider offset, IntProvider height) {
         super(radius, offset);
         this.height = height;
     }
@@ -30,7 +30,7 @@ public class PearFoliagePlacer extends FoliagePlacer {
 
     @Override
     public int foliageHeight(@NotNull RandomSource random, int trunkHeight, @NotNull TreeConfiguration config) {
-        return this.height;
+        return this.height.sample(random);
     }
 
     @Override
@@ -43,16 +43,16 @@ public class PearFoliagePlacer extends FoliagePlacer {
                                  int foliageHeight,
                                  int foliageRadius,
                                  int offset) {
-        for (var y = 0; y < height; y++) {
-            var vertPos = y / (float) Math.max(1, height - 1);
+
+        for (var y = 0; y < foliageHeight; y++) {
+            var vertPos = y / (float) Math.max(1, foliageHeight - 1);
             var radFlr = Mth.floor(getLayerRadius(vertPos, foliageRadius));
 
             for (var x = -radFlr; x <= radFlr; x++) {
                 for (var z = -radFlr; z <= radFlr; z++) {
-                    var corner = Math.abs(x) == radFlr && Math.abs(z) == radFlr;
-                    if (corner && shouldOmitCorner(vertPos, radFlr, random)) continue;
-
-                    var pos = attachment.pos().above(y + offset).offset(x, 0, z);
+                    if (isCorner(x, z, radFlr) && shouldOmitCorner(y, vertPos, foliageHeight, random)) continue;
+                    // The -3 offset here is to ensure the trunk is slightly encompassed by the canopy
+                    var pos = attachment.pos().above(y + offset - 3).offset(x, 0, z);
                     tryPlaceLeaf(level, foliageSetter, random, config, pos);
                 }
             }
@@ -69,27 +69,21 @@ public class PearFoliagePlacer extends FoliagePlacer {
         return false;
     }
 
-    private boolean shouldOmitCorner(float vertPos, int radius, RandomSource random) {
-        // TODO: stop making assumptions on radius.
-        if (radius == 2) {
-            if (vertPos > 0.1f && vertPos < 0.3f) return random.nextBoolean();
-            return true;
-        }
-
-        if (radius == 1) {
-            if (vertPos >= 0.7f) return random.nextBoolean();
-        }
-
-        return false;
+    private boolean shouldOmitCorner(int y, float vertPos, int foliageHeight, RandomSource random) {
+        var lowerRandomLayer = Math.round((foliageHeight - 1) * 0.2f);
+        var upperRandomLayer = foliageHeight - 2;
+        if (y == lowerRandomLayer || y == upperRandomLayer) return random.nextBoolean();
+        return vertPos < 0.5f;
     }
 
     private float getLayerRadius(float vertPos, int foliageRadius) {
-        if (vertPos >= 0.8f) return Mth.lerp(((vertPos - 0.8f) / 0.2f), foliageRadius * 0.5f, 0);
+        if (vertPos >= 1.0f) return 0;
         if (vertPos >= 0.5f) return foliageRadius * 0.5f;
         return foliageRadius;
     }
 
-    private float smoothstep(float t) {
-        return t * t * (3.0f - 2.0f * t);
+    private boolean isCorner(int x, int z, int radius) {
+        var cornerCut = Math.max(1, radius / 2);
+        return Math.abs(x) + Math.abs(z) > (2 * radius - cornerCut);
     }
 }
