@@ -1,0 +1,28 @@
+{
+  "parent": "thicket:grave_robbing",
+  "display": {
+    "icon": {
+      "item": "minecraft:barrier"
+    },
+    "title": {
+      "translate": "thicket.advancements.mummy_voided_out.title"
+    },
+    "description": {
+      "translate": "thicket.advancements.mummy_voided_out.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mummy_voided_out": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "mummy_voided_out"
+    ]
+  ]
+}

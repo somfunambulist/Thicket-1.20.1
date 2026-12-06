@@ -1,0 +1,28 @@
+{
+  "display": {
+    "announce_to_chat": false,
+    "background": "thicket:textures/block/walnut_bundle_bottom.png",
+    "title": {
+      "translate": "thicket.advancements.root.title"
+    },
+    "description": {
+      "translate": "thicket.advancements.root.description"
+    },
+    "frame": "task",
+    "hidden": true,
+    "icon": {
+      "item": "thicket:mistletoe"
+    },
+    "show_toast": false
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "tick"
+    ]
+  ]
+}
