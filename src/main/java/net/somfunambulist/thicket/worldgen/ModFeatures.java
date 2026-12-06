@@ -5,6 +5,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -12,9 +13,11 @@ import net.minecraftforge.registries.RegistryObject;
 import net.somfunambulist.thicket.Thicket;
 import net.somfunambulist.thicket.worldgen.feature.HugeFiremilkConfiguration;
 import net.somfunambulist.thicket.worldgen.feature.HugeFiremilkFeature;
+import net.somfunambulist.thicket.worldgen.tree.PearFoliagePlacer;
 
 public class ModFeatures {
     public static final DeferredRegister<Feature<?>> FeatureRegistry = DeferredRegister.create(ForgeRegistries.FEATURES, Thicket.MOD_ID);
+    public static final DeferredRegister<FoliagePlacerType<?>> FoliageRegistry = DeferredRegister.create(ForgeRegistries.FOLIAGE_PLACER_TYPES, Thicket.MOD_ID);
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> HAZEL_KEY = registerKey("hazel");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MYRRH_KEY = registerKey("myrrh");
@@ -25,8 +28,12 @@ public class ModFeatures {
 
     public static RegistryObject<Feature<?>> HUGE_FIREMILK_PLACED = FeatureRegistry.register("huge_firemilk_mushroom", () -> new HugeFiremilkFeature(HugeFiremilkConfiguration.CODEC));
 
+    public static RegistryObject<FoliagePlacerType<?>> PEAR_FOLIAGE_PLACER_TYPE = FoliageRegistry.register("pear_foliage_placer", () -> new FoliagePlacerType<>(PearFoliagePlacer.CODEC));
+
+
     public static void register(IEventBus modEventBus) {
         FeatureRegistry.register(modEventBus);
+        FoliageRegistry.register(modEventBus);
     }
 
     public static ResourceKey<ConfiguredFeature<?, ?>> registerKey(String name) {
