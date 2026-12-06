@@ -27,7 +27,7 @@ public class ModEntities {
                                                                              .sized(0.5F, 0.5F).build("mistletoe_arrow"));
 
     public static final RegistryObject<EntityType<Mummy>> MUMMY =
-            ENTITY_TYPES.register("mummy", () -> EntityType.Builder.<Mummy>of(Mummy::new, MobCategory.MONSTER)
+            ENTITY_TYPES.register("mummy", () -> EntityType.Builder.<Mummy>of(Mummy::new, MobCategory.CREATURE)
                                                                    .sized(0.6F, 1.95F)
                                                                    .clientTrackingRange(8)
                                                                    .build("mummy"));

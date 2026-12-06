@@ -2,12 +2,15 @@ package net.somfunambulist.thicket.entity.custom;
 
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -27,8 +30,9 @@ import java.util.UUID;
 import static net.minecraft.world.damagesource.DamageTypes.FELL_OUT_OF_WORLD;
 
 public class Mummy extends Husk {
-    private static final String EMBALMING_NBT_UUID_KEY = Thicket.MOD_ID + "_embalming_death_uuid";
-    private static final String EMBALMING_FOR_PLAYER_UUID_KEY = Thicket.MOD_ID + "_embalming_for_player";
+    protected boolean isDormant = false;
+    protected UUID deathId = null;
+    protected UUID playerId = null;
 
     public Mummy(EntityType<? extends Husk> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
@@ -36,19 +40,21 @@ public class Mummy extends Husk {
 
     public static void createForDeath(Player player, Level level, UUID deathId) {
         var mummy = new Mummy(ModEntities.MUMMY.get(), level);
+        mummy.deathId = deathId;
+        mummy.playerId = player.getUUID();
+
+        mummy.setPos(player.getPosition(0.0F));
+
         mummy.setHealth(0.1F);
         mummy.setPersistenceRequired();
         mummy.setCustomName(GetMummyName(player).withStyle(ChatFormatting.GRAY));
         mummy.setCustomNameVisible(true);
-        mummy.setPos(player.getPosition(0.0F));
+
+        // Clone the rotation to match the player's a bit :)
         mummy.setXRot(player.getXRot());
         mummy.setYRot(player.getYRot());
         mummy.setYHeadRot(player.getYHeadRot());
-        mummy.setNoAi(true);
-
-        var comp = mummy.getPersistentData();
-        comp.putUUID(EMBALMING_NBT_UUID_KEY, deathId);
-        comp.putUUID(EMBALMING_FOR_PLAYER_UUID_KEY, player.getUUID());
+        mummy.setDormant(true);
 
         level.addFreshEntity(mummy);
     }
@@ -70,17 +76,46 @@ public class Mummy extends Husk {
         // TODO: Advancements?
     }
 
+
+    /**
+     * Sets whether the mummy should lie dormant or not.
+     * Upon call, it clears out all goals of the entity, and then re-registers them. This is important because
+     * super.registerGoals() calls addBehaviourGoals(), which we have overridden in this class to be NOOP
+     * if this.isDormant, but if we should *not* be still, it'll activate the vanilla zombie goals
+     *
+     * @param isDormant Whether the mummy should be still or not
+     */
+    public void setDormant(boolean isDormant) {
+        this.isDormant = isDormant;
+        this.goalSelector.removeAllGoals((g) -> true);
+        this.registerGoals();
+    }
+
+    public boolean isDormant() {return this.isDormant;}
+
     @Override
-    public boolean hurt(DamageSource source, float amt) {
+    public void addAdditionalSaveData(@NotNull CompoundTag comp) {
+        super.addAdditionalSaveData(comp);
+        comp.putBoolean("IsDormant", this.isDormant());
+        comp.putUUID("DeathID", this.deathId);
+        comp.putUUID("PlayerID", this.playerId);
+    }
+
+    @Override
+    public void readAdditionalSaveData(@NotNull CompoundTag comp) {
+        super.readAdditionalSaveData(comp);
+        this.setDormant(comp.getBoolean("IsDormant"));
+        this.deathId = comp.hasUUID("DeathID") ? comp.getUUID("DeathID") : null;
+        this.playerId = comp.hasUUID("PlayerID") ? comp.getUUID("PlayerID") : null;
+    }
+
+    @Override
+    public boolean hurt(@NotNull DamageSource source, float amt) {
+        if (this.deathId == null || this.playerId == null) return super.hurt(source, amt);
         if (source.is(FELL_OUT_OF_WORLD)) return super.hurt(source, amt);
 
-        var comp = this.getPersistentData();
-        if (!comp.hasUUID(EMBALMING_FOR_PLAYER_UUID_KEY)) return super.hurt(source, amt);
-
         if (source.getEntity() instanceof Player player) {
-            if (comp.getUUID(EMBALMING_FOR_PLAYER_UUID_KEY).equals(player.getUUID())) {
-                return super.hurt(source, amt);
-            }
+            if (this.playerId.equals(player.getUUID())) return super.hurt(source, amt);
         }
 
         return false;
@@ -88,14 +123,10 @@ public class Mummy extends Husk {
 
     @Override
     protected void dropAllDeathLoot(@NotNull DamageSource damageSource) {
-        var comp = this.getPersistentData();
-        var deathId = comp.getUUID(EMBALMING_NBT_UUID_KEY);
-
-        var playerId = comp.getUUID(EMBALMING_FOR_PLAYER_UUID_KEY);
-        var player = level().getPlayerByUUID(playerId);
+        var player = level().getPlayerByUUID(this.playerId);
 
         var cap = this.level().getCapability(EmbalmingCapability.CAPABILITY).orElseThrow(RuntimeException::new);
-        var drops = cap.popDeath(deathId);
+        var drops = cap.popDeath(this.deathId);
 
         if (player instanceof ServerPlayer sPlayer) {
             if (damageSource.is(FELL_OUT_OF_WORLD)) {
@@ -111,14 +142,38 @@ public class Mummy extends Husk {
     }
 
     @Override
-    public void thunderHit(ServerLevel pLevel, LightningBolt pLightning) {
+    public void thunderHit(@NotNull ServerLevel pLevel, @NotNull LightningBolt pLightning) {
         super.thunderHit(pLevel, pLightning);
-        this.setNoAi(false);
+        this.setDormant(false);
     }
 
     @Override
     protected boolean convertsInWater() {
         return false;
+    }
+
+    @NotNull
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return this.isDormant() ? SoundEvents.EMPTY : SoundEvents.HUSK_AMBIENT;
+    }
+
+    @NotNull
+    @Override
+    protected SoundEvent getHurtSound(@NotNull DamageSource __unused) {
+        return this.isDormant() ? SoundEvents.EMPTY : SoundEvents.HUSK_HURT;
+    }
+
+    @NotNull
+    @Override
+    protected SoundEvent getDeathSound() {
+        return this.isDormant() ? SoundEvents.EMPTY : SoundEvents.HUSK_DEATH;
+    }
+
+    @NotNull
+    @Override
+    protected SoundEvent getStepSound() {
+        return this.isDormant() ? SoundEvents.EMPTY : SoundEvents.HUSK_STEP;
     }
 
     @Override
@@ -129,6 +184,18 @@ public class Mummy extends Husk {
 
     @Override
     protected void pickUpItem(@NotNull ItemEntity __unused) {}
+
+    @Override
+    protected boolean shouldDespawnInPeaceful() {
+        return false;
+    }
+
+    @Override
+    protected void addBehaviourGoals() {
+        if (!this.isDormant()) {
+            super.addBehaviourGoals();
+        }
+    }
 
     /**
      * Gets the composed component for the mummy named by the player.
@@ -144,7 +211,6 @@ public class Mummy extends Husk {
             return Component.empty().append(e.getMessage());
         }
     }
-
 
     /**
      * Grants a Thicket advancement to the given player
