@@ -130,8 +130,8 @@ public class Mummy extends Husk {
     public void addAdditionalSaveData(@NotNull CompoundTag comp) {
         super.addAdditionalSaveData(comp);
         comp.putBoolean("IsDormant", this.isDormant());
-        comp.putUUID("DeathID", this.deathId);
-        comp.putUUID("PlayerID", this.playerId);
+        if (this.deathId != null) comp.putUUID("DeathID", this.deathId);
+        if (this.playerId != null) comp.putUUID("PlayerID", this.playerId);
     }
 
     @Override
