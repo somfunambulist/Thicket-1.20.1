@@ -166,6 +166,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.SASSAFRAS_HANGING_SIGN.get());
                         output.accept(ModItems.SASSAFRAS_BOAT.get());
                         output.accept(ModItems.SASSAFRAS_CHEST_BOAT.get());
+                        output.accept(ModItems.MUMMY_SPAWN_EGG.get());
                         //other blocks==================================================================================
                         //output.accept(ModBlocks.SUSPICIOUS_ROOTS.get());
                         //modded compat

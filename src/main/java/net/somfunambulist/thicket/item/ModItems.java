@@ -5,12 +5,14 @@ import net.minecraft.Util;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
+import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.somfunambulist.thicket.Thicket;
 import net.somfunambulist.thicket.block.ModBlocks;
+import net.somfunambulist.thicket.entity.ModEntities;
 import net.somfunambulist.thicket.entity.custom.ModBoatEntity;
 import net.somfunambulist.thicket.item.custom.*;
 
@@ -106,6 +108,8 @@ public class ModItems {
             () -> new ModBoatItem(false, ModBoatEntity.Type.SASSAFRAS, new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> SASSAFRAS_CHEST_BOAT = ITEMS.register("sassafras_chest_boat",
             () -> new ModBoatItem(true, ModBoatEntity.Type.SASSAFRAS, new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> MUMMY_SPAWN_EGG = ITEMS.register("mummy_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.MUMMY, 0x59503b, 0xab946c, new Item.Properties()));
 
     //template setup ===================================================================================================
     private static final ChatFormatting TITLE_FORMAT = ChatFormatting.GRAY;

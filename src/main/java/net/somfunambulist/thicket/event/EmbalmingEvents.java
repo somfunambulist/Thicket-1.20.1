@@ -9,9 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
@@ -21,6 +19,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.somfunambulist.thicket.Thicket;
 import net.somfunambulist.thicket.capability.emblaming.EmbalmingCapability;
 import net.somfunambulist.thicket.effect.ModEffects;
+import net.somfunambulist.thicket.entity.custom.Mummy;
 
 import static net.minecraft.world.damagesource.DamageTypes.FELL_OUT_OF_WORLD;
 import static net.minecraft.world.level.GameRules.RULE_KEEPINVENTORY;
@@ -85,17 +84,17 @@ public class EmbalmingEvents {
         var deathId = cap.pushDeath(drops);
 
         // Summon in the new 'corpse' entity. Let's see how this works.
-        var husk = new Husk(EntityType.HUSK, level);
-        husk.setPos(player.getPosition(0.0F));
-        husk.setHealth(0.1F);
-        husk.setPersistenceRequired();
-        husk.setCustomName(GetMummyName(player).withStyle(ChatFormatting.GRAY));
-        husk.setCustomNameVisible(true);
+        var corpse = new Mummy(level);
+        corpse.setPos(player.getPosition(0.0F));
+        corpse.setHealth(0.1F);
+        corpse.setPersistenceRequired();
+        corpse.setCustomName(GetMummyName(player).withStyle(ChatFormatting.GRAY));
+        corpse.setCustomNameVisible(true);
 
-        var comp = husk.getPersistentData();
+        var comp = corpse.getPersistentData();
         comp.putUUID(EMBALMING_NBT_UUID_KEY, deathId);
         comp.putUUID(EMBALMING_FOR_PLAYER_UUID_KEY, player.getUUID());
-        level.addFreshEntity(husk);
+        level.addFreshEntity(corpse);
     }
 
     /**
@@ -133,19 +132,19 @@ public class EmbalmingEvents {
     }
 
     private static void DoKeepInventoryEasterEgg(Level level, Player player) {
-        var husk = new Husk(EntityType.HUSK, level);
-        husk.setPos(player.getPosition(0.0F));
+        var corpse = new Mummy(level);
+        corpse.setPos(player.getPosition(0.0F));
 
         // Buffs >:}
-        husk.setHealth(husk.getMaxHealth() * 3);
-        husk.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, -1, 4));
-        husk.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, -1, 1));
+        corpse.setHealth(corpse.getMaxHealth() * 3);
+        corpse.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, -1, 4));
+        corpse.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, -1, 1));
 
-        husk.setCustomName(GetMummyName(player).withStyle(ChatFormatting.GRAY));
-        husk.setCustomNameVisible(true);
-        husk.setPersistenceRequired();
+        corpse.setCustomName(GetMummyName(player).withStyle(ChatFormatting.GRAY));
+        corpse.setCustomNameVisible(true);
+        corpse.setPersistenceRequired();
 
-        level.addFreshEntity(husk);
+        level.addFreshEntity(corpse);
 
         // TODO: advancement?
     }
