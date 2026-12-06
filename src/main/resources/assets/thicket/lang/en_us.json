@@ -182,6 +182,7 @@
 
   "entity.thicket.mummy": "Mummy",
   "item.thicket.mummy_spawn_egg": "Mummy Spawn Egg",
+  "thicket.mummified.player": "Mummified %s",
 
   "upgrade.thicket.apocryphal_upgrade": "Apocryphal Upgrade",
   "item.thicket.smithing_template.apocryphal_upgrade.applies_to": "Wooden Equipment",
@@ -198,15 +199,12 @@
   "effect.thicket.bounty": "Bounty",
   "effect.thicket.embalmed": "Embalmed",
 
-
-  "thicket.mummified.player": "Mummified %s",
-
   "thicket.advancements.root.title": "Thicket",
   "thicket.advancements.root.description": "Welcome to Thicket!",
-
   "thicket.advancements.grave_robbing.title": "Grave Robbing?",
   "thicket.advancements.grave_robbing.description": "Recover your items from your own mummified corpse after dying.",
-
   "thicket.advancements.mummy_voided_out.title": "§oAaand§r it's gone.",
-  "thicket.advancements.mummy_voided_out.description": "Lose your stuff by having your mummified corpse fall into the void."
+  "thicket.advancements.mummy_voided_out.description": "Lose your stuff by having your mummified corpse fall into the void.",
+  "thicket.advancements.interception.title":  "§l§6Interception§r",
+  "thicket.advancements.interception.description": "Lose your Totem of Undying to your own mummified corpse."
 }

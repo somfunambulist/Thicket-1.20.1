@@ -1,0 +1,28 @@
+{
+  "parent": "thicket:grave_robbing",
+  "display": {
+    "icon": {
+      "item": "thicket:mummy_spawn_egg"
+    },
+    "title": {
+      "translate": "thicket.advancements.interception.title"
+    },
+    "description": {
+      "translate": "thicket.advancements.interception.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "interception": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "interception"
+    ]
+  ]
+}

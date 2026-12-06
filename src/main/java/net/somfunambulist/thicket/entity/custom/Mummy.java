@@ -33,6 +33,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.UUID;
 
 import static net.minecraft.world.damagesource.DamageTypes.FELL_OUT_OF_WORLD;
+import static net.somfunambulist.thicket.util.CommonProxy.GrantAdvancement;
 
 public class Mummy extends Husk {
     protected boolean isDormant = false;
@@ -97,7 +98,6 @@ public class Mummy extends Husk {
         level.addFreshEntity(mummy);
         // TODO: Advancements?
     }
-
 
     /**
      * Sets whether the mummy should lie dormant or not.
@@ -238,18 +238,5 @@ public class Mummy extends Husk {
         } catch (CommandSyntaxException e) {
             return Component.empty().append(e.getMessage());
         }
-    }
-
-    /**
-     * Grants a Thicket advancement to the given player
-     *
-     * @param player         The (server) player to aware the advancement to
-     * @param advancementKey The resource location path for the advancement
-     */
-    private static void GrantAdvancement(ServerPlayer player, String advancementKey) {
-        var advancementId = new ResourceLocation(Thicket.MOD_ID, advancementKey);
-        var advancement = player.server.getAdvancements().getAdvancement(advancementId);
-        if (advancement == null) return;
-        player.getAdvancements().award(advancement, advancementKey);
     }
 }
