@@ -1,5 +1,6 @@
 package net.somfunambulist.thicket.event;
 
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -118,12 +119,16 @@ public class ModEvents {
 
     @SubscribeEvent
     public static void onTotemConsumed(LivingUseTotemEvent event) {
-        var effect = event.getEntity().getEffect(ModEffects.EMBALMING_EFFECT.get());
+        var entity = event.getEntity();
+        var effect = entity.getEffect(ModEffects.EMBALMING_EFFECT.get());
         if (effect == null) return;
-        // Let the entity just die - sucks for them really.
-        event.setCanceled(true);
 
-        if (event.getEntity() instanceof ServerPlayer sPlayer) {
+        event.setCanceled(true);
+        // Act like we consume the totem
+        event.getTotem().shrink(1);
+        entity.level().broadcastEntityEvent(entity, (byte)35);
+
+        if (entity instanceof ServerPlayer sPlayer) {
             GrantAdvancement(sPlayer, "interception");
         }
     }
