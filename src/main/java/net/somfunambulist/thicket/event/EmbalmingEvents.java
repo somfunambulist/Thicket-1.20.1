@@ -10,7 +10,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.entity.player.Player;
@@ -22,8 +21,6 @@ import net.minecraftforge.fml.common.Mod;
 import net.somfunambulist.thicket.Thicket;
 import net.somfunambulist.thicket.capability.emblaming.EmbalmingCapability;
 import net.somfunambulist.thicket.effect.ModEffects;
-
-import java.util.UUID;
 
 import static net.minecraft.world.damagesource.DamageTypes.FELL_OUT_OF_WORLD;
 import static net.minecraft.world.level.GameRules.RULE_KEEPINVENTORY;
@@ -47,16 +44,18 @@ public class EmbalmingEvents {
     @SubscribeEvent
     public static void preventCorpseNonPlayerDamage(LivingDamageEvent event) {
         var entity = event.getEntity();
-
+        // If it's a normal entity, keep moving
         var comp = entity.getPersistentData();
         if (!comp.contains(EMBALMING_NBT_UUID_KEY)) return;
-
-        // Allow player damage to count here.
-        if (event.getSource().getEntity() instanceof Player) return;
+        // Allow void damage for the achievement
         if (event.getSource().is(FELL_OUT_OF_WORLD)) return;
+        // Allow player damage but only if you're the owner
+        if (event.getSource().getEntity() instanceof Player player) {
+            if (comp.getUUID(EMBALMING_FOR_PLAYER_UUID_KEY).equals(player.getUUID())) return;
+        }
 
-        event.setCanceled(true);
         event.setAmount(0.0F);
+        event.setCanceled(true);
     }
 
     /* ~~~~~~~~~~~~~~~~~~~~~ HELPERS ~~~~~~~~~~~~~~~~~~~~~~ */
@@ -107,41 +106,30 @@ public class EmbalmingEvents {
      */
     private static void HandleCorpseDrops(LivingDropsEvent event) {
         var entity = event.getEntity();
-
+        // Assert that the entity is a corpse
         var comp = entity.getPersistentData();
         if (!comp.contains(EMBALMING_NBT_UUID_KEY)) return;
-
+        // Get the capability to do the loot table lookup
         var level = entity.level();
         var cap = level.getCapability(EmbalmingCapability.CAPABILITY).orElseThrow(RuntimeException::new);
-
+        // And then do the loot table lookup
         var deathId = comp.getUUID(EMBALMING_NBT_UUID_KEY);
         var drops = cap.popDeath(deathId);
-
-        // Wait to do the out of world easter egg until we've cleared the drops from the capability. They're gone Jim :(
-        if (event.getSource().is(FELL_OUT_OF_WORLD)) {
-            HandleOutOfWorldEasterEgg(level, comp.getUUID(EMBALMING_FOR_PLAYER_UUID_KEY));
-            return;
+        // Clear the mob's original drops ~now~ - whether we add the new drops or not is its own deal later
+        event.getDrops().clear();
+        // Advancement stuff :)
+        var playerId = comp.getUUID(EMBALMING_FOR_PLAYER_UUID_KEY);
+        var player = level.getPlayerByUUID(playerId);
+        if (player instanceof ServerPlayer sPlayer) {
+            if (event.getSource().is(FELL_OUT_OF_WORLD)) {
+                GrantAdvancement(sPlayer, "mummy_voided_out");
+                return;
+            } else {
+                GrantAdvancement(sPlayer, "grave_robbing");
+            }
         }
 
-        event.getDrops().clear();
         event.getDrops().addAll(drops.stream().map(stack -> new ItemEntity(level, entity.getX(), entity.getY(), entity.getZ(), stack)).toList());
-    }
-
-    /**
-     * Fired when the corpse has fallen out of the world. Grabs the Player by the UUID stored on the corpse, and grants
-     * the advancement respectively
-     *
-     * @param level    The level belonging to the corpse
-     * @param playerId The UUID for the player whose corpse this is
-     */
-    private static void HandleOutOfWorldEasterEgg(Level level, UUID playerId) {
-        if (!(level.getPlayerByUUID(playerId) instanceof ServerPlayer player)) return;
-
-        var advancementId = new ResourceLocation(Thicket.MOD_ID, "mummy_voided_out");
-        var advancement = player.server.getAdvancements().getAdvancement(advancementId);
-        if (advancement == null) return;
-
-        player.getAdvancements().award(advancement, "mummy_voided_out");
     }
 
     private static void DoKeepInventoryEasterEgg(Level level, Player player) {
@@ -151,14 +139,15 @@ public class EmbalmingEvents {
         // Buffs >:}
         husk.setHealth(husk.getMaxHealth() * 3);
         husk.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, -1, 4));
-        husk.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, -1, 4));
-        husk.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, -1, 4));
+        husk.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, -1, 1));
 
         husk.setCustomName(GetMummyName(player).withStyle(ChatFormatting.GRAY));
         husk.setCustomNameVisible(true);
         husk.setPersistenceRequired();
 
         level.addFreshEntity(husk);
+
+        // TODO: advancement?
     }
 
     /**
@@ -174,5 +163,18 @@ public class EmbalmingEvents {
         } catch (CommandSyntaxException e) {
             return Component.empty().append(e.getMessage());
         }
+    }
+
+    /**
+     * Grants a Thicket advancement to the given player
+     *
+     * @param player         The (server) player to aware the advancement to
+     * @param advancementKey The resource location path for the advancement
+     */
+    private static void GrantAdvancement(ServerPlayer player, String advancementKey) {
+        var advancementId = new ResourceLocation(Thicket.MOD_ID, advancementKey);
+        var advancement = player.server.getAdvancements().getAdvancement(advancementId);
+        if (advancement == null) return;
+        player.getAdvancements().award(advancement, advancementKey);
     }
 }

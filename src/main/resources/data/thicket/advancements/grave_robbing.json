@@ -1,0 +1,28 @@
+{
+  "parent": "thicket:root",
+  "display": {
+    "icon": {
+      "item": "minecraft:barrier"
+    },
+    "title": {
+      "translate": "thicket.advancements.grave_robbing.title"
+    },
+    "description": {
+      "translate": "thicket.advancements.grave_robbing.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "grave_robbing": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "grave_robbing"
+    ]
+  ]
+}

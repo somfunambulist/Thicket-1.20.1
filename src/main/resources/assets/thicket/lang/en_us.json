@@ -197,6 +197,13 @@
 
 
   "thicket.mummified.player": "Mummified %s",
-  "thicket.advancements.mummy_voided_out.title":  "§oAaand§r it's gone.",
+
+  "thicket.advancements.root.title": "Thicket",
+  "thicket.advancements.root.description": "Welcome to Thicket!",
+
+  "thicket.advancements.grave_robbing.title": "Grave Robbing?",
+  "thicket.advancements.grave_robbing.description": "Recover your items from your own mummified corpse after dying.",
+
+  "thicket.advancements.mummy_voided_out.title": "§oAaand§r it's gone.",
   "thicket.advancements.mummy_voided_out.description": "Lose your stuff by having your mummified corpse fall into the void."
 }

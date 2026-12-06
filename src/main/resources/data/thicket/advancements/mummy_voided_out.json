@@ -1,4 +1,5 @@
 {
+  "parent": "thicket:grave_robbing",
   "display": {
     "icon": {
       "item": "minecraft:barrier"
