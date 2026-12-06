@@ -7,7 +7,10 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.entity.player.Player;
@@ -71,7 +74,7 @@ public class EmbalmingEvents {
         if (effect == null) return;
 
         if (level.getGameRules().getRule(RULE_KEEPINVENTORY).get()) {
-            DoKeepInventoryEasterEgg();
+            DoKeepInventoryEasterEgg(level, player);
             return;
         }
 
@@ -137,12 +140,25 @@ public class EmbalmingEvents {
         var advancementId = new ResourceLocation(Thicket.MOD_ID, "mummy_voided_out");
         var advancement = player.server.getAdvancements().getAdvancement(advancementId);
         if (advancement == null) return;
-        
+
         player.getAdvancements().award(advancement, "mummy_voided_out");
     }
 
-    private static void DoKeepInventoryEasterEgg() {
-        // TODO: summon mummy with buffs
+    private static void DoKeepInventoryEasterEgg(Level level, Player player) {
+        var husk = new Husk(EntityType.HUSK, level);
+        husk.setPos(player.getPosition(0.0F));
+
+        // Buffs >:}
+        husk.setHealth(husk.getMaxHealth() * 3);
+        husk.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, -1, 4));
+        husk.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, -1, 4));
+        husk.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, -1, 4));
+
+        husk.setCustomName(GetMummyName(player).withStyle(ChatFormatting.GRAY));
+        husk.setCustomNameVisible(true);
+        husk.setPersistenceRequired();
+
+        level.addFreshEntity(husk);
     }
 
     /**
