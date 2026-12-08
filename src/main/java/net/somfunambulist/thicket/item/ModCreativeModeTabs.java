@@ -127,6 +127,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.FRANKINCENSE_BUNDLE.get());
                         output.accept(ModItems.SUNFLOWER_OIL.get());
                         output.accept(ModItems.ANOINTING_OIL.get());
+                        output.accept(ModItems.EMBALMING_FLUID.get());
                         //sassafras=====================================================================================
                         output.accept(ModBlocks.SASSAFRAS_SAPLING.get());
                         output.accept(ModBlocks.SASSAFRAS_LEAVES.get());

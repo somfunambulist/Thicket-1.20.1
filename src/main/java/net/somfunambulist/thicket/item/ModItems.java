@@ -16,6 +16,8 @@ import net.somfunambulist.thicket.entity.ModEntities;
 import net.somfunambulist.thicket.entity.custom.ModBoatEntity;
 import net.somfunambulist.thicket.item.custom.*;
 
+import static net.minecraft.world.item.Items.GLASS_BOTTLE;
+
 public class ModItems {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, Thicket.MOD_ID);
@@ -97,6 +99,8 @@ public class ModItems {
             () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> ANOINTING_OIL = ITEMS.register("anointing_oil",
             () -> new AnointingOilItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> EMBALMING_FLUID = ITEMS.register("embalming_fluid",
+            () -> new EmbalmingFluidItem(new Item.Properties().craftRemainder(GLASS_BOTTLE).food(ModFoodProperties.EMBALMING_FLUID)));
 
     public static final RegistryObject<Item> SASSAFRAS_SIGN = ITEMS.register("sassafras_sign",
             () -> new SignItem(new Item.Properties().stacksTo(16), ModBlocks.SASSAFRAS_SIGN.get(), ModBlocks.SASSAFRAS_WALL_SIGN.get()));

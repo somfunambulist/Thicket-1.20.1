@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thicket:sunflower_oil"
+    },
+    {
+      "item": "thicket:myrrh_resin"
+    },
+    {
+      "item": "thicket:myrrh_resin"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "item": "minecraft:charcoal"
+    }
+  ],
+  "result": {
+    "item": "thicket:embalming_fluid"
+  }
+}
