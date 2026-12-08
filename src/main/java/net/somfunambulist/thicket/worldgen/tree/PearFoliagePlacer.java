@@ -2,6 +2,7 @@ package net.somfunambulist.thicket.worldgen.tree;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.level.LevelSimulatedReader;
@@ -12,11 +13,11 @@ import net.somfunambulist.thicket.worldgen.ModFeatures;
 import org.jetbrains.annotations.NotNull;
 
 public class PearFoliagePlacer extends FoliagePlacer {
-    public static final Codec<PearFoliagePlacer> CODEC = RecordCodecBuilder.create(instance -> foliagePlacerParts(instance).and(Codec.intRange(1, 16).fieldOf("height").forGetter(placer -> placer.height)).apply(instance, PearFoliagePlacer::new));
+    public static final Codec<PearFoliagePlacer> CODEC = RecordCodecBuilder.create(instance -> foliagePlacerParts(instance).and(IntProvider.codec(1, 16).fieldOf("height").forGetter(placer -> placer.height)).apply(instance, PearFoliagePlacer::new));
 
-    private final int height;
+    private final IntProvider height;
 
-    public PearFoliagePlacer(IntProvider radius, IntProvider offset, int height) {
+    public PearFoliagePlacer(IntProvider radius, IntProvider offset, IntProvider height) {
         super(radius, offset);
         this.height = height;
     }
@@ -29,7 +30,7 @@ public class PearFoliagePlacer extends FoliagePlacer {
 
     @Override
     public int foliageHeight(@NotNull RandomSource random, int trunkHeight, @NotNull TreeConfiguration config) {
-        return this.height;
+        return this.height.sample(random);
     }
 
     @Override
@@ -38,30 +39,23 @@ public class PearFoliagePlacer extends FoliagePlacer {
                                  @NotNull RandomSource random,
                                  @NotNull TreeConfiguration config,
                                  int trunkHeight,
-                                 FoliageAttachment attachment,
+                                 @NotNull FoliageAttachment attachment,
                                  int foliageHeight,
                                  int foliageRadius,
                                  int offset) {
 
+        for (var y = 0; y < foliageHeight; y++) {
+            var vertPos = y / (float) Math.max(1, foliageHeight - 1);
+            var radFlr = Mth.floor(getLayerRadius(vertPos, foliageRadius));
 
-        var center = attachment.pos();
-        for (var layer = 0; layer <= foliageHeight; layer++) {
-            // Progress from the narrow top toward the broad bottom.
-            var progress = (float) layer / foliageHeight;
-            var profile = progress < 0.65F ? progress / 0.65F : 1.0F - ((progress - 0.65F) / 0.35F) * 0.35F;
-            var radius = Math.round(foliageRadius * profile);
-
-//            var x = (float) layer / foliageHeight;
-//            var profile = (float) Math.sin(x * Math.PI / 2.0);
-//
-//            var radius = Math.round(foliageRadius * profile);
-//
-            if (layer == foliageHeight) {
-                radius = Math.max(1, foliageRadius - 1);
+            for (var x = -radFlr; x <= radFlr; x++) {
+                for (var z = -radFlr; z <= radFlr; z++) {
+                    if (isCorner(x, z, radFlr) && shouldOmitCorner(y, vertPos, foliageHeight, random)) continue;
+                    // The -3 offset here is to ensure the trunk is slightly encompassed by the canopy
+                    var pos = attachment.pos().above(y + offset - 3).offset(x, 0, z);
+                    tryPlaceLeaf(level, foliageSetter, random, config, pos);
+                }
             }
-
-            var layerPos = center.below(layer - offset);
-            this.placeLeavesRow(level, foliageSetter, random, config, layerPos, radius, 0, attachment.doubleTrunk());
         }
     }
 
@@ -72,7 +66,24 @@ public class PearFoliagePlacer extends FoliagePlacer {
                                          int z,
                                          int radius,
                                          boolean giantTrunk) {
-        // Make sure the edges are round rather than blocky/square
-        return x * x + z * z > radius * radius;
+        return false;
+    }
+
+    private boolean shouldOmitCorner(int y, float vertPos, int foliageHeight, RandomSource random) {
+        var lowerRandomLayer = Math.round((foliageHeight - 1) * 0.2f);
+        var upperRandomLayer = foliageHeight - 2;
+        if (y == lowerRandomLayer || y == upperRandomLayer) return random.nextBoolean();
+        return vertPos < 0.5f;
+    }
+
+    private float getLayerRadius(float vertPos, int foliageRadius) {
+        if (vertPos >= 1.0f) return 0;
+        if (vertPos >= 0.5f) return foliageRadius * 0.5f;
+        return foliageRadius;
+    }
+
+    private boolean isCorner(int x, int z, int radius) {
+        var cornerCut = Math.max(1, radius / 2);
+        return Math.abs(x) + Math.abs(z) > (2 * radius - cornerCut);
     }
 }
