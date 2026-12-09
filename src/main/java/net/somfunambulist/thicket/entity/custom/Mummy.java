@@ -5,6 +5,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.contents.LiteralContents;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -23,6 +24,8 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.somfunambulist.thicket.capability.emblaming.EmbalmingCapability;
 import net.somfunambulist.thicket.entity.ModEntities;
@@ -31,6 +34,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.UUID;
 
 import static net.minecraft.world.damagesource.DamageTypes.FELL_OUT_OF_WORLD;
+import static net.minecraft.world.item.PlayerHeadItem.TAG_SKULL_OWNER;
 import static net.somfunambulist.thicket.util.CommonProxy.GrantAdvancement;
 
 public class Mummy extends Husk {
@@ -160,9 +164,18 @@ public class Mummy extends Husk {
         var drops = cap.popDeath(this.deathId);
         drops.stream().map(stack -> new ItemEntity(this.level(), this.getX(), this.getY(), this.getZ(), stack)).forEach(x -> level().addFreshEntity(x));
 
-        // Advancement grants can come after
+        // Head skull and advancement grants - both rely on a player
         if (this.playerId == null) return;
-        if (this.level().getPlayerByUUID(this.playerId) instanceof ServerPlayer sPlayer) {
+
+        var player = this.level().getPlayerByUUID(this.playerId);
+
+        var head = this.getSkullFor(player);
+        if (!head.isEmpty()) {
+            var itemEnt = new ItemEntity(this.level(), this.getX(), this.getY(), this.getZ(), head);
+            level().addFreshEntity(itemEnt);
+        }
+
+        if (player instanceof ServerPlayer sPlayer) {
             if (damageSource.is(FELL_OUT_OF_WORLD)) {
                 GrantAdvancement(sPlayer, "mummy_voided_out");
             } else {
@@ -222,6 +235,26 @@ public class Mummy extends Husk {
 
     @Override
     protected void addBehaviourGoals() {}
+
+    @NotNull
+    private ItemStack getSkullFor(Player player) {
+        if (this.playerId == null) return ItemStack.EMPTY;
+
+        var stack = new ItemStack(Items.PLAYER_HEAD);
+        var tag = stack.getOrCreateTag();
+        var playerName = player.getGameProfile().getName();
+        tag.putString(TAG_SKULL_OWNER, playerName);
+        stack.setTag(tag);
+
+        try {
+            var name = new LiteralContents(playerName + "'s Head");
+            stack.setHoverName(name.resolve(null, this, 0));
+        } catch (CommandSyntaxException e) {
+            stack.resetHoverName();
+        }
+
+        return stack;
+    }
 
     /**
      * Gets the composed component for the mummy named by the player.
