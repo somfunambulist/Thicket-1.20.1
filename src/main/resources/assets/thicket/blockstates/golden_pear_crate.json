@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "thicket:block/golden_pear_crate",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "thicket:block/golden_pear_crate"
+    },
+    "facing=south": {
+      "model": "thicket:block/golden_pear_crate",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thicket:block/golden_pear_crate",
+      "y": 270
+    }
+  }
+}

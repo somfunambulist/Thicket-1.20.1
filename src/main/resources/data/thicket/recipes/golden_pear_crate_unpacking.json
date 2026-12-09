@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "thicket:golden_pear_crate"
+    }
+  ],
+  "result": {
+    "item": "thicket:golden_pear",
+    "count": 9
+  }
+}

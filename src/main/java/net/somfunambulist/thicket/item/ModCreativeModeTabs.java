@@ -173,7 +173,9 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.PEAR_BOAT.get());
                         output.accept(ModItems.PEAR_CHEST_BOAT.get());
                         output.accept(ModItems.PEAR.get());
+                        output.accept(ModBlocks.PEAR_CRATE.get());
                         output.accept(ModItems.GOLDEN_PEAR.get());
+                        output.accept(ModBlocks.GOLDEN_PEAR_CRATE.get());
                         //hazel supporting features
                         output.accept(ModBlocks.FIREMILK_MUSHROOM.get());
                         output.accept(ModBlocks.FIREMILK_MUSHROOM_BLOCK.get());

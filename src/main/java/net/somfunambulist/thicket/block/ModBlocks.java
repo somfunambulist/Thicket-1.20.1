@@ -333,6 +333,10 @@ public class ModBlocks {
             () -> new ModHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_HANGING_SIGN), ModWoodTypes.PEAR));
     public static final RegistryObject<Block> PEAR_WALL_HANGING_SIGN = BLOCKS.register("pear_wall_hanging_sign",
             () -> new ModWallHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN), ModWoodTypes.PEAR));
+    public static final RegistryObject<Block> PEAR_CRATE = registerBlock("pear_crate",
+            () -> new ModHorizontalDirectionalBlock(BlockBehaviour.Properties.copy(Blocks.PUMPKIN)));
+    public static final RegistryObject<Block> GOLDEN_PEAR_CRATE = registerBlock("golden_pear_crate",
+            () -> new ModHorizontalDirectionalBlock(BlockBehaviour.Properties.copy(Blocks.PUMPKIN)));
 
     //other blocks======================================================================================================
     public static final RegistryObject<Block> FIREMILK_MUSHROOM = registerBlock("firemilk_mushroom",

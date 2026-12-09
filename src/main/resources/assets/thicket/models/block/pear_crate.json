@@ -1,0 +1,9 @@
+{
+  "parent": "block/orientable",
+  "textures": {
+    "bottom": "thicket:block/pear_crate_bottom",
+    "top": "thicket:block/pear_crate_top",
+    "side": "thicket:block/pear_crate",
+    "front": "thicket:block/pear_crate_front"
+  }
+}

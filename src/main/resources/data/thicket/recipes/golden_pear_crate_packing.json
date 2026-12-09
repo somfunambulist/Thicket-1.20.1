@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thicket:golden_pear"
+    }
+  },
+  "result": {
+    "item": "thicket:golden_pear_crate"
+  }
+}
