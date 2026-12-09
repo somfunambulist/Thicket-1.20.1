@@ -31,7 +31,7 @@ public class ModItems {
     public static final RegistryObject<Item> HAZELNUT = ITEMS.register("hazelnut",
             () -> new Item(new Item.Properties().food(ModFoodProperties.HAZELNUT)));
     public static final RegistryObject<Item> HAZELBUTTER = ITEMS.register("hazelbutter",
-            () -> new HazelbutterItem(new Item.Properties().food(ModFoodProperties.HAZELBUTTER)));
+            () -> new HoneyBottleItem(new Item.Properties().craftRemainder(GLASS_BOTTLE).food(ModFoodProperties.HAZELBUTTER)));
     public static final RegistryObject<Item> HAZELBUTTER_TREAT = ITEMS.register("hazelbutter_treat",
             () -> new Item(new Item.Properties().food(ModFoodProperties.HAZELBUTTER_TREAT)));
 
