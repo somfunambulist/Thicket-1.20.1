@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#thicket:has_burdock",
+  "features": "thicket:patch_burdock",
+  "step": "vegetal_decoration"
+}

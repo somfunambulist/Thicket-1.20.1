@@ -194,6 +194,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.CRUXWOOD_SWORD.get());
                         output.accept(ModItems.CRUXWOOD_BOW.get());
                         //other blocks==================================================================================
+                        output.accept(ModBlocks.BURDOCK.get());
                         //output.accept(ModBlocks.SUSPICIOUS_ROOTS.get());
                         //modded compat
                         if (ModList.get().isLoaded(DECORATIVE_BLOCKS_ID)) {
