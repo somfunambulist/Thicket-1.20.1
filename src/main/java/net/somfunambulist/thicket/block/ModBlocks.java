@@ -176,6 +176,19 @@ public class ModBlocks {
             () -> new ModWallHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN), ModWoodTypes.MYRRH));
     public static final RegistryObject<Block> MYRRH_RESIN = BLOCKS.register("myrrh_resin",
             () -> new AmethystClusterBlock(7,3,BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).noCollission().strength(0.2f).sound(SoundType.WOOD).lightLevel(GlowLichenBlock.emission(0))));
+    public static final RegistryObject<Block> MYRRH_BLOCK = registerBlock("myrrh_block",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.BRICKS)));
+    public static final RegistryObject<Block> MYRRH_BRICKS = registerBlock("myrrh_bricks",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.BRICKS)));
+    public static final RegistryObject<Block> MYRRH_BRICK_STAIRS = registerBlock("myrrh_brick_stairs",
+            () -> new StairBlock(() -> ModBlocks.MYRRH_BRICKS.get().defaultBlockState(),
+                    BlockBehaviour.Properties.copy(Blocks.BRICK_STAIRS)));
+    public static final RegistryObject<Block> MYRRH_BRICK_SLAB = registerBlock("myrrh_brick_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.BRICK_SLAB)));
+    public static final RegistryObject<Block> MYRRH_BRICK_WALL = registerBlock("myrrh_brick_wall",
+            () -> new WallBlock(BlockBehaviour.Properties.copy(Blocks.BRICK_WALL)));
+    public static final RegistryObject<Block> CHISELED_MYRRH_BRICKS = registerBlock("chiseled_myrrh_bricks",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.BRICKS)));
     public static final RegistryObject<Block> MYRRH_BUNDLE = registerBlock("myrrh_bundle",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.WHITE_WOOL)));
     //boswellia=========================================================================================================
@@ -237,6 +250,19 @@ public class ModBlocks {
             () -> new ModWallHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN), ModWoodTypes.BOSWELLIA));
     public static final RegistryObject<Block> FRANKINCENSE_RESIN = BLOCKS.register("frankincense_resin",
             () -> new AmethystClusterBlock(7,3,BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).noCollission().strength(0.2f).sound(SoundType.WOOD).lightLevel(GlowLichenBlock.emission(0))));
+    public static final RegistryObject<Block> FRANKINCENSE_BLOCK = registerBlock("frankincense_block",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.BRICKS)));
+    public static final RegistryObject<Block> FRANKINCENSE_BRICKS = registerBlock("frankincense_bricks",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.BRICKS)));
+    public static final RegistryObject<Block> FRANKINCENSE_BRICK_STAIRS = registerBlock("frankincense_brick_stairs",
+            () -> new StairBlock(() -> ModBlocks.FRANKINCENSE_BRICKS.get().defaultBlockState(),
+                    BlockBehaviour.Properties.copy(Blocks.BRICK_STAIRS)));
+    public static final RegistryObject<Block> FRANKINCENSE_BRICK_SLAB = registerBlock("frankincense_brick_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.BRICK_SLAB)));
+    public static final RegistryObject<Block> FRANKINCENSE_BRICK_WALL = registerBlock("frankincense_brick_wall",
+            () -> new WallBlock(BlockBehaviour.Properties.copy(Blocks.BRICK_WALL)));
+    public static final RegistryObject<Block> CHISELED_FRANKINCENSE_BRICKS = registerBlock("chiseled_frankincense_bricks",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.BRICKS)));
     public static final RegistryObject<Block> FRANKINCENSE_BUNDLE = registerBlock("frankincense_bundle",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.WHITE_WOOL)));
     //sassafras=========================================================================================================

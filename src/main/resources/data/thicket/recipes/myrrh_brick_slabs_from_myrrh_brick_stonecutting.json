@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "count": 2,
+  "ingredient": {
+    "item": "thicket:myrrh_bricks"
+  },
+  "result": "thicket:myrrh_brick_slab"
+}

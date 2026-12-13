@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "thicket:frankincense_block",
+    "thicket:frankincense_bricks",
+    "thicket:frankincense_brick_slab",
+    "thicket:frankincense_brick_stairs",
+    "thicket:chiseled_frankincense_bricks",
+    "thicket:myrrh_block",
+    "thicket:myrrh_bricks",
+    "thicket:myrrh_brick_slab",
+    "thicket:myrrh_brick_stairs",
+    "thicket:chiseled_myrrh_bricks"
+  ]
+}

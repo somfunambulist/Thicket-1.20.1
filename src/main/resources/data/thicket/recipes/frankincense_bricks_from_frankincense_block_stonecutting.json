@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "count": 1,
+  "ingredient": {
+    "item": "thicket:frankincense_block"
+  },
+  "result": "thicket:frankincense_bricks"
+}

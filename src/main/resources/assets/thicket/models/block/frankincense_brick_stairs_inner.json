@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "thicket:block/frankincense_bricks",
+    "side": "thicket:block/frankincense_bricks",
+    "top": "thicket:block/frankincense_bricks"
+  }
+}

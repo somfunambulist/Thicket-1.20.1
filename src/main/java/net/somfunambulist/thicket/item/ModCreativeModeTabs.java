@@ -100,6 +100,12 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.MYRRH_BOAT.get());
                         output.accept(ModItems.MYRRH_CHEST_BOAT.get());
                         output.accept(ModItems.MYRRH_RESIN.get());
+                        output.accept(ModBlocks.MYRRH_BLOCK.get());
+                        output.accept(ModBlocks.MYRRH_BRICKS.get());
+                        output.accept(ModBlocks.MYRRH_BRICK_SLAB.get());
+                        output.accept(ModBlocks.MYRRH_BRICK_STAIRS.get());
+                        output.accept(ModBlocks.MYRRH_BRICK_WALL.get());
+                        output.accept(ModBlocks.CHISELED_MYRRH_BRICKS.get());
                         output.accept(ModBlocks.MYRRH_BUNDLE.get());
                         //boswellia=========================================================================================
                         output.accept(ModBlocks.BOSWELLIA_SAPLING.get());
@@ -124,6 +130,12 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.BOSWELLIA_BOAT.get());
                         output.accept(ModItems.BOSWELLIA_CHEST_BOAT.get());
                         output.accept(ModItems.FRANKINCENSE_RESIN.get());
+                        output.accept(ModBlocks.FRANKINCENSE_BLOCK.get());
+                        output.accept(ModBlocks.FRANKINCENSE_BRICKS.get());
+                        output.accept(ModBlocks.FRANKINCENSE_BRICK_SLAB.get());
+                        output.accept(ModBlocks.FRANKINCENSE_BRICK_STAIRS.get());
+                        output.accept(ModBlocks.FRANKINCENSE_BRICK_WALL.get());
+                        output.accept(ModBlocks.CHISELED_FRANKINCENSE_BRICKS.get());
                         output.accept(ModBlocks.FRANKINCENSE_BUNDLE.get());
                         output.accept(ModItems.SUNFLOWER_OIL.get());
                         output.accept(ModItems.ANOINTING_OIL.get());

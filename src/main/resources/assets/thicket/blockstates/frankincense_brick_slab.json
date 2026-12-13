@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "thicket:block/frankincense_brick_slab"
+    },
+    "type=double": {
+      "model": "thicket:block/frankincense_bricks"
+    },
+    "type=top": {
+      "model": "thicket:block/frankincense_brick_slab_top"
+    }
+  }
+}

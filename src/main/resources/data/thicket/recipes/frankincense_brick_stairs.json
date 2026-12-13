@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "misc",
+  "key": {
+    "#": {
+      "item": "thicket:frankincense_bricks"
+    }
+  },
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "result": {
+    "count": 4,
+    "item": "thicket:frankincense_brick_stairs"
+  },
+  "show_notification": true
+}
