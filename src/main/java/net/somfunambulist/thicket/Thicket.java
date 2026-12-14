@@ -115,6 +115,7 @@ public class Thicket {
             ComposterBlock.COMPOSTABLES.put(ModBlocks.FIREMILK_MUSHROOM.get().asItem(), 0.30F);
             ComposterBlock.COMPOSTABLES.put(ModItems.MISTLETOE.get().asItem(), 0.30F);
             ComposterBlock.COMPOSTABLES.put(ModBlocks.MISTLETOE_LEAVES.get().asItem(), 0.30F);
+            ComposterBlock.COMPOSTABLES.put(ModBlocks.BURDOCK.get().asItem(), 0.30F);
 
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.HAZEL_SAPLING.getId(), ModBlocks.POTTED_HAZEL_SAPLING);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.MYRRH_SAPLING.getId(), ModBlocks.POTTED_MYRRH_SAPLING);

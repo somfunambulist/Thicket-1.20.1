@@ -3,6 +3,10 @@
     {
       "id": "thicket:ritual",
       "required": false
+    },
+    {
+      "id": "thicket:los_reyes",
+      "required": false
     }
   ]
 }

@@ -13,6 +13,8 @@ public class ModPaintings {
 
     public static final RegistryObject<PaintingVariant> RITUAL = PAINTING_VARIANTS.register("ritual",
             () -> new PaintingVariant(16,32));
+    public static final RegistryObject<PaintingVariant> LOS_REYES = PAINTING_VARIANTS.register("los_reyes",
+            () -> new PaintingVariant(48,32));
 
     public static void register(IEventBus eventBus) {
         PAINTING_VARIANTS.register(eventBus);
