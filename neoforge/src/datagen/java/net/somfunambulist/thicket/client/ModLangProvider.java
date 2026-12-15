@@ -22,6 +22,7 @@ public class ModLangProvider extends LanguageProvider {
         //forBlocks(ThicketHelper.getAllModBlocks()); todo exclude block items
         add(ThicketStringDefinitions.TAB_KEY, "Thicket");
         add("block.thicket.carving", "%s Carving");
+        add("block.thicket.banister", "%s Banister");
 
     }
 

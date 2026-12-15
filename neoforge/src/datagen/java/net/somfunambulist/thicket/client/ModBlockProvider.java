@@ -1,5 +1,6 @@
 package net.somfunambulist.thicket.client;
 
+import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodTypes;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodTypeRegistry;
 import net.minecraft.core.Direction;
@@ -9,6 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
+import net.neoforged.neoforge.client.model.generators.ModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.somfunambulist.thicket.ThicketHelper;
 
@@ -23,6 +25,9 @@ public class ModBlockProvider extends BlockStateProvider {
         for (WoodType wt : WoodTypeRegistry.INSTANCE) {
             if (!wt.isVanilla()) continue;
             carving(wt);
+            if (wt == VanillaWoodTypes.SPRUCE) {
+                banister(wt);
+            }
         }
     }
 
@@ -54,6 +59,24 @@ public class ModBlockProvider extends BlockStateProvider {
         });
 
         simpleBlockItem(carvingBlock, normalModel);
+    }
+
+    private void banister(WoodType woodType) {
+        var banisterBlock = woodType.getBlockOfThis("thicket:banister");
+        if (banisterBlock == null) return;
+
+        var texture = blockTexture(banisterBlock);
+
+        var basic = models().withExistingParent(name(banisterBlock), modLoc(ModelProvider.BLOCK_FOLDER + "/banister_template"))
+                .texture("0", texture);
+
+        getVariantBuilder(banisterBlock).forAllStates(state -> {
+            return ConfiguredModel.builder()
+                    .modelFile(basic)
+                    .build();
+        });
+
+        simpleBlockItem(banisterBlock, basic);
     }
 
     private String name(Block block) {

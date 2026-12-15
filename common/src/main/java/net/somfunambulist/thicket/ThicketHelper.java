@@ -34,7 +34,10 @@ public class ThicketHelper {
     }
 
     public static List<Item> getAllModItems() {
-        return getAllFromModReg(BuiltInRegistries.ITEM).stream().filter(i -> !BuiltInRegistries.ITEM.getKey(i).getPath().contains("carving")).toList();
+        return getAllFromModReg(BuiltInRegistries.ITEM).stream().filter(i -> {
+            var items = BuiltInRegistries.ITEM.getKey(i).getPath();
+            return !items.contains("carving") && !items.contains("banister");
+        }).toList();
     }
 
     public static List<Block> getAllModBlocks() {

@@ -10,6 +10,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.somfunambulist.thicket.content.blocks.BanisterBlock;
+import net.somfunambulist.thicket.content.blocks.CarvingBlock;
 import net.somfunambulist.thicket.content.recipes.PocketKnifeOnItemRecipe;
 import net.somfunambulist.thicket.registry.ModBlockSets;
 import net.somfunambulist.thicket.registry.ModItems;
@@ -27,12 +29,18 @@ public class ModRecipeProvider extends RecipeProvider {
     protected void buildRecipes(RecipeOutput recipeOutput) {
         pocketKnifeItem(Items.ACACIA_SAPLING, Items.BONE_MEAL, 1, recipeOutput);
 
-        ModBlockSets.CARVING_BLOCKS.forEach((wood, carving) -> {
+        ModBlockSets.DYNAMIC_BLOCKS.forEach((wood, block) -> {
             if (!wood.isVanilla()) return;
-            var strippedBlock = wood.getBlockOfThis("stripped_log");
-            if (strippedBlock != null) {
-                pocketKnifeBlock(strippedBlock, carving, recipeOutput);
+            if (block instanceof CarvingBlock carving) {
+                var strippedBlock = wood.getBlockOfThis("stripped_log");
+                if (strippedBlock != null) {
+                    pocketKnifeBlock(strippedBlock, carving, recipeOutput);
+                }
             }
+            if (block instanceof BanisterBlock banister) {
+                //todo
+            }
+
         });
     }
 
