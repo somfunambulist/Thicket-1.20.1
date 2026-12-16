@@ -19,9 +19,11 @@ import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.world.level.block.Block;
 import net.somfunambulist.thicket.content.blocks.BanisterBlock;
 import net.somfunambulist.thicket.content.blocks.CarvingBlock;
-import net.somfunambulist.thicket.registry.ModBlockSets;
+import net.somfunambulist.thicket.registry.blockset.ModBlockSets;
+import net.somfunambulist.thicket.registry.blockset.ThicketDynamicBlockTypes;
 
 import java.io.FileNotFoundException;
 import java.util.Collection;
@@ -56,18 +58,18 @@ public class ClientDynamicResourcesHandler extends DynamicClientResourceProvider
 
             StaticResource carvingBlockstate = StaticResource.getOrThrow(manager, ResType.BLOCKSTATES.getPath(path("carving_oak")));
 
-            ModBlockSets.DYNAMIC_BLOCKS.forEach(((wood, block) -> {
+            ModBlockSets.DYNAMIC_BLOCKS.forEach(((wood, blocks) -> {
                 if (wood == VanillaWoodTypes.OAK) return;
-                if (block instanceof CarvingBlock carving) {
-                    carvingAssets(manager, sink, wood, carving, carvingItemModel, carvingBlockstate, carvingBlockModel, carvingHorizontalBlockModel);
-                }
+
+                var optionalCarving = ModBlockSets.getBlockForType(ThicketDynamicBlockTypes.CARVING, blocks);
+                optionalCarving.ifPresent(block -> carvingAssets(manager, sink, wood, block, carvingItemModel, carvingBlockstate, carvingBlockModel, carvingHorizontalBlockModel));
 
             }));
         }));
     }
 
     //TODO split into multiple methods
-    private static void carvingAssets(ResourceManager manager, ResourceSink sink, WoodType wood, CarvingBlock carving, StaticResource carvingItemModel, StaticResource carvingBlockstate, StaticResource carvingBlockModel, StaticResource carvingHorizontalBlockModel) {
+    private static void carvingAssets(ResourceManager manager, ResourceSink sink, WoodType wood, Block carving, StaticResource carvingItemModel, StaticResource carvingBlockstate, StaticResource carvingBlockModel, StaticResource carvingHorizontalBlockModel) {
         String id = Utils.getID(carving).getPath();
         var strippedBlock = wood.getBlockOfThis("stripped_log");
         if (strippedBlock == null) return;
@@ -123,13 +125,13 @@ public class ClientDynamicResourcesHandler extends DynamicClientResourceProvider
 
     @Override
     public void addDynamicTranslations(AfterLanguageLoadEvent lang) {
-        ModBlockSets.DYNAMIC_BLOCKS.forEach((wood, block) -> {
-            if (block instanceof CarvingBlock) {
-                LangBuilder.addDynamicEntry(lang, "block.thicket.carving", wood, block);
-            }
-            if (block instanceof BanisterBlock) {
-                LangBuilder.addDynamicEntry(lang, "block.thicket.banister", wood, block);
-            }
+        ModBlockSets.DYNAMIC_BLOCKS.forEach((wood, blocks) -> {
+            var optionalCarving = ModBlockSets.getBlockForType(ThicketDynamicBlockTypes.CARVING, blocks);
+            optionalCarving.ifPresent(block -> LangBuilder.addDynamicEntry(lang, "block.thicket.carving", wood, block));
+
+            var optionalBanister = ModBlockSets.getBlockForType(ThicketDynamicBlockTypes.CARVING, blocks);
+            optionalBanister.ifPresent(block -> LangBuilder.addDynamicEntry(lang, "block.thicket.banister", wood, block));
+
         });
     }
 }

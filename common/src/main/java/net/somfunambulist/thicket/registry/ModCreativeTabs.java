@@ -3,13 +3,12 @@ package net.somfunambulist.thicket.registry;
 import net.mehvahdjukaar.moonlight.api.misc.RegSupplier;
 import net.mehvahdjukaar.moonlight.api.platform.RegHelper;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.somfunambulist.thicket.ThicketHelper;
 import net.somfunambulist.thicket.ThicketStringDefinitions;
-import net.somfunambulist.thicket.content.blocks.CarvingBlock;
+import net.somfunambulist.thicket.registry.blockset.ModBlockSets;
 
 public class ModCreativeTabs {
     public static final RegSupplier<CreativeModeTab> THICKET_TAB = RegHelper.registerCreativeModeTab(ThicketHelper.path("thicket"),
@@ -24,8 +23,10 @@ public class ModCreativeTabs {
 
         if (thicketTab) {
             event.add(THICKET_TAB.getKey(), ModItems.POCKET_KNIFE.get());
-            var sculptureItems = ModBlockSets.DYNAMIC_BLOCKS.values().stream().map(Block::asItem).map(Item::getDefaultInstance).toList();
-            event.addItems(THICKET_TAB.getKey(), null, false, sculptureItems);
+            var dynamicItemList = ModBlockSets.DYNAMIC_BLOCKS.values().stream()
+                    .flatMap(blocks -> blocks.values().stream().map(Block::asItem).map(Item::getDefaultInstance))
+                    .toList();
+            event.addItems(THICKET_TAB.getKey(), null, false, dynamicItemList);
         }
     }
 

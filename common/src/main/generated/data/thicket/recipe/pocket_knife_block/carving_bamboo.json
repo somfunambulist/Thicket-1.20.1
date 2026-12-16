@@ -1,0 +1,5 @@
+{
+  "type": "thicket:pocket_knife_block",
+  "input": "minecraft:stripped_bamboo_block",
+  "result": "thicket:carving_bamboo"
+}

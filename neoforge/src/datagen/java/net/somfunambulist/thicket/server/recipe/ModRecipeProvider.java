@@ -1,5 +1,6 @@
 package net.somfunambulist.thicket.server.recipe;
 
+import net.mehvahdjukaar.moonlight.api.resources.assets.LangBuilder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -13,8 +14,9 @@ import net.minecraft.world.level.block.Block;
 import net.somfunambulist.thicket.content.blocks.BanisterBlock;
 import net.somfunambulist.thicket.content.blocks.CarvingBlock;
 import net.somfunambulist.thicket.content.recipes.PocketKnifeOnItemRecipe;
-import net.somfunambulist.thicket.registry.ModBlockSets;
+import net.somfunambulist.thicket.registry.blockset.ModBlockSets;
 import net.somfunambulist.thicket.registry.ModItems;
+import net.somfunambulist.thicket.registry.blockset.ThicketDynamicBlockTypes;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -29,17 +31,16 @@ public class ModRecipeProvider extends RecipeProvider {
     protected void buildRecipes(RecipeOutput recipeOutput) {
         pocketKnifeItem(Items.ACACIA_SAPLING, Items.BONE_MEAL, 1, recipeOutput);
 
-        ModBlockSets.DYNAMIC_BLOCKS.forEach((wood, block) -> {
+        ModBlockSets.DYNAMIC_BLOCKS.forEach((wood, blocks) -> {
             if (!wood.isVanilla()) return;
-            if (block instanceof CarvingBlock carving) {
+            var optionalCarving = ModBlockSets.getBlockForType(ThicketDynamicBlockTypes.CARVING, blocks);
+            optionalCarving.ifPresent(block -> {
                 var strippedBlock = wood.getBlockOfThis("stripped_log");
                 if (strippedBlock != null) {
-                    pocketKnifeBlock(strippedBlock, carving, recipeOutput);
+                    pocketKnifeBlock(strippedBlock, block, recipeOutput);
                 }
-            }
-            if (block instanceof BanisterBlock banister) {
-                //todo
-            }
+            });
+
 
         });
     }
