@@ -1,0 +1,28 @@
+{
+  "parent": "thicket:mummy_grave_robbing",
+  "display": {
+    "icon": {
+      "item": "minecraft:totem_of_undying"
+    },
+    "title": {
+      "translate": "thicket.advancements.mummy_totem_interception.title"
+    },
+    "description": {
+      "translate": "thicket.advancements.mummy_totem_interception.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "mummy_totem_interception": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "mummy_totem_interception"
+    ]
+  ]
+}

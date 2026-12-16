@@ -2,13 +2,13 @@
   "parent": "thicket:root",
   "display": {
     "icon": {
-      "item": "minecraft:barrier"
+      "item": "thicket:mummy_spawn_egg"
     },
     "title": {
-      "translate": "thicket.advancements.grave_robbing.title"
+      "translate": "thicket.advancements.mummy_grave_robbing.title"
     },
     "description": {
-      "translate": "thicket.advancements.grave_robbing.description"
+      "translate": "thicket.advancements.mummy_grave_robbing.description"
     },
     "frame": "goal",
     "show_toast": true,
@@ -16,13 +16,13 @@
     "hidden": false
   },
   "criteria": {
-    "grave_robbing": {
+    "mummy_grave_robbing": {
       "trigger": "minecraft:impossible"
     }
   },
   "requirements": [
     [
-      "grave_robbing"
+      "mummy_grave_robbing"
     ]
   ]
 }

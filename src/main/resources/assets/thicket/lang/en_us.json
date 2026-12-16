@@ -243,10 +243,12 @@
 
   "thicket.advancements.root.title": "Thicket",
   "thicket.advancements.root.description": "Welcome to Thicket!",
-  "thicket.advancements.grave_robbing.title": "Grave Robbing?",
-  "thicket.advancements.grave_robbing.description": "Recover your items from your own mummified corpse after dying.",
-  "thicket.advancements.mummy_voided_out.title": "§oAaand§r it's gone.",
-  "thicket.advancements.mummy_voided_out.description": "Lose your stuff by having your mummified corpse fall into the void.",
-  "thicket.advancements.interception.title":  "§l§6Interception§r",
-  "thicket.advancements.interception.description": "Lose your Totem of Undying to your own mummified corpse."
+  "thicket.advancements.mummy_grave_robbing.title": "Grave Robbing?",
+  "thicket.advancements.mummy_grave_robbing.description": "Recover your items from your own mummified corpse after dying.",
+  "thicket.advancements.mummy_burial_lava.title": "Lava Burial",
+  "thicket.advancements.mummy_burial_lava.description": "Lose your stuff by having your mummified corpse fall into lava.",
+  "thicket.advancements.mummy_burial_void.title": "§oAaand§r it's gone.",
+  "thicket.advancements.mummy_burial_void.description": "Lose your stuff by having your mummified corpse fall into the void.",
+  "thicket.advancements.mummy_totem_interception.title":  "§l§6Interception§r",
+  "thicket.advancements.mummy_totem_interception.description": "Lose your Totem of Undying to your own mummified corpse."
 }

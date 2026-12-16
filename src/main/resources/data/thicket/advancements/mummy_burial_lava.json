@@ -1,0 +1,29 @@
+{
+  "parent": "thicket:mummy_grave_robbing",
+  "display": {
+    "icon": {
+      "item": "minecraft:player_head",
+      "nbt": "{SkullOwner:{Id:[I;1634394034,-72331683,-2145862973,-1708916309],Properties:{textures:[{Value:\"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzI4MjM4ZGZhNWVkNTE4NDA2M2NmY2IzMjliZDFjNmMzNGRiOGViZGRlMzYwNzc4YmE4ZmVjZjE1ZjQ2NDViMiJ9fX0=\"}]}}}"
+    },
+    "title": {
+      "translate": "thicket.advancements.mummy_burial_lava.title"
+    },
+    "description": {
+      "translate": "thicket.advancements.mummy_burial_lava.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mummy_burial_lava": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "mummy_burial_lava"
+    ]
+  ]
+}

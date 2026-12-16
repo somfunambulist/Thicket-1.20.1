@@ -34,6 +34,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.UUID;
 
 import static net.minecraft.world.damagesource.DamageTypes.FELL_OUT_OF_WORLD;
+import static net.minecraft.world.damagesource.DamageTypes.LAVA;
 import static net.minecraft.world.item.PlayerHeadItem.TAG_SKULL_OWNER;
 import static net.somfunambulist.thicket.util.CommonProxy.GrantAdvancement;
 
@@ -98,7 +99,6 @@ public class Mummy extends Husk {
         mummy.setPersistenceRequired();
 
         level.addFreshEntity(mummy);
-        // TODO: Advancements?
     }
 
     /**
@@ -147,7 +147,7 @@ public class Mummy extends Husk {
     @Override
     public boolean hurt(@NotNull DamageSource source, float amt) {
         if (this.deathId == null || this.playerId == null) return super.hurt(source, amt);
-        if (source.is(FELL_OUT_OF_WORLD)) return super.hurt(source, amt);
+        if (source.is(LAVA) || source.is(FELL_OUT_OF_WORLD)) return super.hurt(source, amt);
 
         if (source.getEntity() instanceof Player player) {
             if (this.playerId.equals(player.getUUID())) return super.hurt(source, amt);
@@ -166,7 +166,6 @@ public class Mummy extends Husk {
 
         // Head skull and advancement grants - both rely on a player
         if (this.playerId == null) return;
-
         var player = this.level().getPlayerByUUID(this.playerId);
 
         var head = this.getSkullFor(player);
@@ -177,9 +176,11 @@ public class Mummy extends Husk {
 
         if (player instanceof ServerPlayer sPlayer) {
             if (damageSource.is(FELL_OUT_OF_WORLD)) {
-                GrantAdvancement(sPlayer, "mummy_voided_out");
+                GrantAdvancement(sPlayer, "mummy_burial_void");
+            } else if (damageSource.is(LAVA)) {
+                GrantAdvancement(sPlayer, "mummy_burial_lava");
             } else {
-                GrantAdvancement(sPlayer, "grave_robbing");
+                GrantAdvancement(sPlayer, "mummy_grave_robbing");
             }
         }
     }
@@ -188,6 +189,16 @@ public class Mummy extends Husk {
     public void thunderHit(@NotNull ServerLevel pLevel, @NotNull LightningBolt pLightning) {
         super.thunderHit(pLevel, pLightning);
         this.setDormant(false);
+    }
+
+    @Override
+    public boolean canBeLeashed(@NotNull Player _unused) {
+        return this.isDormant() && !this.isLeashed();
+    }
+
+    @Override
+    public boolean isPreventingPlayerRest(@NotNull Player _unused) {
+        return false;
     }
 
     @Override
