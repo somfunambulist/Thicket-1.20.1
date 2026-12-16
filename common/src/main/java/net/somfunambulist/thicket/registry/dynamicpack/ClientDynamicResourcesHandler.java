@@ -129,7 +129,7 @@ public class ClientDynamicResourcesHandler extends DynamicClientResourceProvider
             var optionalCarving = ModBlockSets.getBlockForType(ThicketDynamicBlockTypes.CARVING, blocks);
             optionalCarving.ifPresent(block -> LangBuilder.addDynamicEntry(lang, "block.thicket.carving", wood, block));
 
-            var optionalBanister = ModBlockSets.getBlockForType(ThicketDynamicBlockTypes.CARVING, blocks);
+            var optionalBanister = ModBlockSets.getBlockForType(ThicketDynamicBlockTypes.BANISTER, blocks);
             optionalBanister.ifPresent(block -> LangBuilder.addDynamicEntry(lang, "block.thicket.banister", wood, block));
 
         });

@@ -61,15 +61,6 @@ public class ModBlockSets {
         event.register(Utils.getID(block), item);
     }
 
-    private static void regBanisterItems(Registrator<Item> event) {
-        for (WoodType wood : WoodTypeRegistry.INSTANCE) {
-            var banisterBlock = wood.getBlockOfThis("thicket:banister");
-            if (banisterBlock == null) continue;
-            var banisterItem = new BlockItem(banisterBlock, new Item.Properties());
-            event.register(Utils.getID(banisterBlock), banisterItem);
-        }
-    }
-
     public static void init() {
         BlockSetAPI.addDynamicRegistration(ThicketHelper.MOD_ID, ModBlockSets::regDynamicBlocks, BuiltInRegistries.BLOCK);
         BlockSetAPI.addDynamicRegistration(ThicketHelper.MOD_ID, ModBlockSets::regDynamicItems, BuiltInRegistries.ITEM);

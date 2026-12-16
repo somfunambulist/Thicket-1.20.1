@@ -1,5 +1,5 @@
 {
-  "parent": "thicket:block/banister_template",
+  "parent": "thicket:block/banister_basic",
   "textures": {
     "0": "thicket:block/banister_spruce"
   }

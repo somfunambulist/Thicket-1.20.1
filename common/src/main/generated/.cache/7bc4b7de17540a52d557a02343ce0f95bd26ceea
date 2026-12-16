@@ -1,5 +1,5 @@
-// 1.21.1	2026-12-15T01:36:20.3008458	Block States: thicket
-754673d2d7e4e84c2f42ca889dfa669a5c7d3c99 assets/thicket/blockstates/banister_spruce.json
+// 1.21.1	2026-12-16T02:47:49.0372338	Block States: thicket
+d76753d89cbb3334e511d016d79fb3bb72986df6 assets/thicket/blockstates/banister_spruce.json
 f13e4cf22612d4a70ccd600f7ebab2b288105d45 assets/thicket/blockstates/carving_acacia.json
 c8e4bf49ca91cc53c4c6f0b765ac31e73c481b6b assets/thicket/blockstates/carving_bamboo.json
 14c3532d646166ce118273d02f79aecf5256d6eb assets/thicket/blockstates/carving_birch.json
@@ -11,7 +11,8 @@ ff28ec8688a28e0411b9850f72eb0ef9f7a654a8 assets/thicket/blockstates/carving_jung
 f30e6ed9b4705877d6f2b597a64209a608d5dc08 assets/thicket/blockstates/carving_oak.json
 83c8e461e92df4920ffbabe947bd5a471625e99d assets/thicket/blockstates/carving_spruce.json
 1297cfb17b3d2791a0b088548461560dfcdfc3de assets/thicket/blockstates/carving_warped.json
-513e3da5d76825f55e762d2048656c5fbaaf6983 assets/thicket/models/block/banister_spruce.json
+441465b973611c023efa384703fab01f13963717 assets/thicket/models/block/banister_spruce_basic.json
+38977623ac01f046904031abd737a88c28aa51da assets/thicket/models/block/banister_spruce_slope.json
 381f104128fa4fc39564c3f749ad4dccd5756805 assets/thicket/models/block/carving_acacia.json
 04a2a0ef2622190b140cb594ae10e63b2db7f477 assets/thicket/models/block/carving_acacia_horizontal.json
 7a0fb05c72cf9b6beff5ced41e3e86aa1861b7bb assets/thicket/models/block/carving_bamboo.json
@@ -34,7 +35,7 @@ b3853e10dfca98500760465c9e93f4fb1ab62ff4 assets/thicket/models/block/carving_oak
 9784c9a7f067406fb4420c8e74d4c0065326d272 assets/thicket/models/block/carving_spruce_horizontal.json
 da2bd93193ecdf14c811d2c35dbcee4102ea3873 assets/thicket/models/block/carving_warped.json
 237411b6b4b4c717540fc0376db8d6e41e7db740 assets/thicket/models/block/carving_warped_horizontal.json
-551c23da618b3f442bcfc8a32b24f2bc13ade077 assets/thicket/models/item/banister_spruce.json
+c1a45d4e04ec40ae1f7ae21773f9c065ae81a385 assets/thicket/models/item/banister_spruce.json
 a9a7c75eafeacb71014c8fe01ba5b850dbb96471 assets/thicket/models/item/carving_acacia.json
 d141255e19e92d45c6b9955d0129b1eb5be25c4d assets/thicket/models/item/carving_bamboo.json
 9cc8950521405ed92cb91af3f72c5f5bcd14d8cf assets/thicket/models/item/carving_birch.json

@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "thicket:block/banister_spruce"
+    "shape=basic": {
+      "model": "thicket:block/banister_spruce_basic"
+    },
+    "shape=slope": {
+      "model": "thicket:block/banister_spruce_slope"
     }
   }
 }

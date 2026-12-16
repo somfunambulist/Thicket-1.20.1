@@ -10,9 +10,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.ModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.somfunambulist.thicket.ThicketHelper;
+import net.somfunambulist.thicket.content.blocks.BanisterBlock;
+import net.somfunambulist.thicket.content.blocks.BanisterShape;
 
 public class ModBlockProvider extends BlockStateProvider {
 
@@ -67,16 +70,23 @@ public class ModBlockProvider extends BlockStateProvider {
 
         var texture = blockTexture(banisterBlock);
 
-        var basic = models().withExistingParent(name(banisterBlock), modLoc(ModelProvider.BLOCK_FOLDER + "/banister_template"))
-                .texture("0", texture);
-
         getVariantBuilder(banisterBlock).forAllStates(state -> {
+            BanisterShape shape = state.getValue(BanisterBlock.SHAPE);
+
+            var model = models().withExistingParent(name(banisterBlock) + "_" + shape.getSerializedName(),
+                            modLoc(ModelProvider.BLOCK_FOLDER + "/banister_" + shape.getSerializedName()))
+                    .texture("0", texture);
+
+            if (shape == BanisterShape.BASIC) {
+                simpleBlockItem(banisterBlock, model);
+            }
+
             return ConfiguredModel.builder()
-                    .modelFile(basic)
+                    .modelFile(model)
                     .build();
         });
 
-        simpleBlockItem(banisterBlock, basic);
+
     }
 
     private String name(Block block) {

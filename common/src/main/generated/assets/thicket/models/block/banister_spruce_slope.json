@@ -1,0 +1,6 @@
+{
+  "parent": "thicket:block/banister_slope",
+  "textures": {
+    "0": "thicket:block/banister_spruce"
+  }
+}
