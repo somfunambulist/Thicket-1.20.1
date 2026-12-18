@@ -1,6 +1,7 @@
 package net.somfunambulist.thicket;
 
 import com.mojang.logging.LogUtils;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.alchemy.Potions;
@@ -15,7 +16,6 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.ModList;
@@ -29,6 +29,8 @@ import net.somfunambulist.thicket.block.entity.ModBlockEntities;
 import net.somfunambulist.thicket.capability.emblaming.EmbalmingCapability;
 import net.somfunambulist.thicket.capability.emblaming.EmbalmingCapabilityProvider;
 import net.somfunambulist.thicket.capability.emblaming.IEmbalmingCapability;
+import net.somfunambulist.thicket.client.ClientProxy;
+import net.somfunambulist.thicket.data.loot_modifier.ModLootModifiers;
 import net.somfunambulist.thicket.effect.ModEffects;
 import net.somfunambulist.thicket.enchantment.ModEnchantments;
 import net.somfunambulist.thicket.entity.ModEntities;
@@ -38,11 +40,10 @@ import net.somfunambulist.thicket.entity.client.MummyRenderer;
 import net.somfunambulist.thicket.item.ModCreativeModeTabs;
 import net.somfunambulist.thicket.item.ModItemProperties;
 import net.somfunambulist.thicket.item.ModItems;
-import net.minecraft.client.renderer.Sheets;
 import net.somfunambulist.thicket.painting.ModPaintings;
 import net.somfunambulist.thicket.potion.BetterBrewingRecipe;
+import net.somfunambulist.thicket.potion.ModPotions;
 import net.somfunambulist.thicket.util.CommonProxy;
-import net.somfunambulist.thicket.client.ClientProxy;
 import net.somfunambulist.thicket.util.ModWoodTypes;
 import net.somfunambulist.thicket.worldgen.ModFeatures;
 import org.slf4j.Logger;
@@ -56,23 +57,29 @@ public class Thicket {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public Thicket() {
-        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+        var modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
         ModCreativeModeTabs.register(modEventBus);
 
-        ModItems.register(modEventBus);
+        ModBlockEntities.register(modEventBus);
+
         ModBlocks.register(modEventBus);
+
+        ModEffects.register(modEventBus);
 
         ModEnchantments.register(modEventBus);
 
-        ModBlockEntities.register(modEventBus);
         ModEntities.register(modEventBus);
-
-        ModPaintings.register(modEventBus);
 
         ModFeatures.register(modEventBus);
 
-        ModEffects.register(modEventBus);
+        ModItems.register(modEventBus);
+
+        ModLootModifiers.register(modEventBus);
+
+        ModPaintings.register(modEventBus);
+
+        ModPotions.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
 
