@@ -366,7 +366,8 @@ public class ModBlocks {
     //camellia==========================================================================================================
     public static final RegistryObject<Block> CAMELLIA_LOG = registerBlock("camellia_log",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LOG)));
-
+    public static final RegistryObject<ModLeavesBlock> CAMELLIA_LEAVES = registerBlock("camellia_leaves",
+            () -> new ModLeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)));
     //other blocks======================================================================================================
     public static final RegistryObject<Block> FIREMILK_MUSHROOM = registerBlock("firemilk_mushroom",
             () -> new FiremilkMushroomBlock(BlockBehaviour.Properties.copy(Blocks.BROWN_MUSHROOM), ModFeatures.HUGE_FIREMILK_KEY));
