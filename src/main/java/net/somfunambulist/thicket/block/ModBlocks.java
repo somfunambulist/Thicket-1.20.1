@@ -363,6 +363,9 @@ public class ModBlocks {
             () -> new ModHorizontalDirectionalBlock(BlockBehaviour.Properties.copy(Blocks.PUMPKIN)));
     public static final RegistryObject<Block> GOLDEN_PEAR_CRATE = registerBlock("golden_pear_crate",
             () -> new ModHorizontalDirectionalBlock(BlockBehaviour.Properties.copy(Blocks.PUMPKIN)));
+    //camellia==========================================================================================================
+    public static final RegistryObject<Block> CAMELLIA_LOG = registerBlock("camellia_log",
+            () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LOG)));
 
     //other blocks======================================================================================================
     public static final RegistryObject<Block> FIREMILK_MUSHROOM = registerBlock("firemilk_mushroom",
