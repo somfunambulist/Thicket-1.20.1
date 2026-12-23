@@ -189,8 +189,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.GOLDEN_PEAR.get());
                         output.accept(ModBlocks.GOLDEN_PEAR_CRATE.get());
                         //camellia======================================================================================
-                        output.accept(ModBlocks.CAMELLIA_LOG.get());
-                        output.accept(ModBlocks.CAMELLIA_LEAVES.get());
+                        //output.accept(ModBlocks.CAMELLIA_LOG.get());
+                        //output.accept(ModBlocks.CAMELLIA_LEAVES.get());
                         //hazel supporting features
                         output.accept(ModBlocks.FIREMILK_MUSHROOM.get());
                         output.accept(ModBlocks.FIREMILK_MUSHROOM_BLOCK.get());
